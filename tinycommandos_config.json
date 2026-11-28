@@ -21,11 +21,13 @@
   },
 
   "world": {
-    "_comment": "Invisible limits above and below the map (in map heights; the Jungle Outpost is 14 units tall).",
+    "_comment": "Invisible limits around the map. Heights are in map heights (the map is about 13 units tall), widths in map widths (about 39 units wide).",
     "ceilingHeights": 2,
     "ceilingHeights_comment": "How high players can fly: 2 = twice the map height. The camera follows up to here; reaching it empties the rocket boots so the player falls back down.",
     "fallDepthHeights": 1,
-    "fallDepthHeights_comment": "How far below the bottom of the map a player can fall before dying ('Killed by fall damage'): 1 = one map height. The camera follows the fall down to here."
+    "fallDepthHeights_comment": "How far below the bottom of the map a player can fall before dying ('Killed by fall damage'): 1 = one map height. The camera follows the fall down to here.",
+    "sideWidths": 0.5,
+    "sideWidths_comment": "Open space to fly in on each side of the map: 0.5 = half the map width on the left and half on the right. The camera follows players out there; the walls stop them at its edge."
   },
 
   "controls": {
@@ -169,12 +171,12 @@
   },
 
   "weapons": {
-    "_comment": "Per weapon: damage per bullet; pellets per shot (shotgun); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest).",
-    "pistol":  { "damage": 18, "pellets": 1, "spreadDeg": 2,  "fireInterval": 0.28, "magSize": 12, "reserveMax": -1,  "reloadSeconds": 1.0, "range": 13, "scope": 1 },
-    "smg":     { "damage": 9,  "pellets": 1, "spreadDeg": 6,  "fireInterval": 0.07, "magSize": 32, "reserveMax": 128, "reloadSeconds": 1.4, "range": 11, "scope": 3 },
-    "ak":      { "damage": 15, "pellets": 1, "spreadDeg": 3,  "fireInterval": 0.12, "magSize": 30, "reserveMax": 90,  "reloadSeconds": 1.6, "range": 15, "scope": 4 },
-    "shotgun": { "damage": 11, "pellets": 7, "spreadDeg": 16, "fireInterval": 0.8,  "magSize": 6,  "reserveMax": 24,  "reloadSeconds": 2.0, "range": 7, "scope": 2 },
-    "sniper":  { "damage": 90, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.3,  "magSize": 5,  "reserveMax": 15,  "reloadSeconds": 2.2, "range": 32, "scope": 7 },
-    "rpg":     { "damage": 95, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.6,  "magSize": 1,  "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6 }
+    "_comment": "Per weapon: damage per bullet; pellets per shot (shotgun); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest); size = how big the gun looks in the commando's hands (1 = as drawn, 1.2 = 20% bigger, 0.8 = 20% smaller; the hands stay on the gun).",
+    "pistol":  { "damage": 18, "pellets": 1, "spreadDeg": 2,  "fireInterval": 0.28, "magSize": 12, "reserveMax": -1,  "reloadSeconds": 1.0, "range": 13, "scope": 1, "size": 1.0 },
+    "smg":     { "damage": 9,  "pellets": 1, "spreadDeg": 6,  "fireInterval": 0.07, "magSize": 32, "reserveMax": 128, "reloadSeconds": 1.4, "range": 11, "scope": 3, "size": 1.0 },
+    "ak":      { "damage": 15, "pellets": 1, "spreadDeg": 3,  "fireInterval": 0.12, "magSize": 30, "reserveMax": 90,  "reloadSeconds": 1.6, "range": 15, "scope": 4, "size": 1.0 },
+    "shotgun": { "damage": 11, "pellets": 7, "spreadDeg": 16, "fireInterval": 0.8,  "magSize": 6,  "reserveMax": 24,  "reloadSeconds": 2.0, "range": 7, "scope": 2, "size": 1.0 },
+    "sniper":  { "damage": 90, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.3,  "magSize": 5,  "reserveMax": 15,  "reloadSeconds": 2.2, "range": 32, "scope": 7, "size": 1.0 },
+    "rpg":     { "damage": 95, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.6,  "magSize": 1,  "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6, "size": 1.0 }
   }
 }
