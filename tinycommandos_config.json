@@ -236,12 +236,12 @@
   },
 
   "loadout": {
-    "_comment": "What players carry: a pistol plus up to two main guns (one in the hands, one on the shoulder). The weapon button switches hand -> shoulder -> pistol. PICK takes a gun from the ground (a pistol replaces the pistol; a main gun fills an empty slot, otherwise replaces the gun in hand). Desert Eagle, M1911, Revolver and Uzi can be carried dual: stand by a second one and tap DUAL.",
+    "_comment": "What players carry: a pistol plus up to two main guns (one in the hands, one on the shoulder). The weapon button switches hand -> shoulder -> pistol. PICK takes a gun from the ground (a pistol replaces the pistol; a main gun fills an empty slot, otherwise replaces the gun in hand). Desert Eagle, M1911, Revolver and Uzi can be carried dual, any two together (two of the same, or mixed like Desert Eagle + Uzi): hold one, stand by another and tap DUAL.",
     "startPistol": "m1911",
     "startMain": "ak47",
     "start_comment": "What everyone spawns with (weapon names from the weapons group). startPistol must be deagle, m1911 or revolver; startMain \"\" = pistol only.",
     "dualFireIntervalShare": 0.6,
-    "dualFireIntervalShare_comment": "Dual guns fire in turn, so the time between shots is multiplied by this (0.6 = 40% faster). Their magazine is twice as big.",
+    "dualFireIntervalShare_comment": "Dual guns fire in turn, each with its own damage, magazine and spare ammo. Each gun fires at its own fireInterval x 2 x this, so a pair of the same gun fires every fireInterval x this (0.6 = 40% faster than one); in a mixed pair the faster gun keeps its pace. Reload refills both, taking as long as the slower one.",
     "mapWeapons": [
       { "map": "map01", "weapons": "deagle,m1911,revolver,uzi,mp5,ump45,ak47,m416,scarl,spas12,dbshotgun,awm,rpg7,laser,cutter" }
     ],
