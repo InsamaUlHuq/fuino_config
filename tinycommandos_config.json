@@ -6,7 +6,7 @@
   "player": {
     "_comment": "The commando on foot and while falling.",
     "maxHealth": 100,
-    "walkSpeed": 3.5,
+    "walkSpeed": 2.5,
     "walkSpeed_comment": "Walking speed on the ground.",
     "airSpeed": 4.0,
     "airSpeed_comment": "Top sideways speed while flying or falling.",
@@ -14,7 +14,7 @@
     "airControl_comment": "How quickly the sideways speed can change while in the air (units/s per second). Higher = snappier steering when flying.",
     "gravity": 6,
     "gravity_comment": "Downward pull when the rocket boots are off (units/s per second). Earth-like is 9.8; the old value was 29.4. Lower = floatier.",
-    "maxFallSpeed": 7,
+    "maxFallSpeed": 6,
     "maxFallSpeed_comment": "Players never fall faster than this.",
     "spawnProtectionSeconds": 2,
     "spawnProtectionSeconds_comment": "After respawning, a player can't be hurt for this long (they blink).",
@@ -51,7 +51,7 @@
     "aimGuideMarkLength_comment": "Length and thickness of each line.",
     "aimGuideOpacity": 0.8,
     "aimGuideOpacity_comment": "0 = invisible, 1 = solid white. Each line further out is a little fainter.",
-    "moveSensitivity": 1.0,
+    "moveSensitivity": 0.7,
     "moveSensitivity_comment": "Move stick sensitivity: 1 = you push to the edge for full speed; 1.5 = about two thirds of the way is already full speed; below 1 = you can't quite reach full speed. Also makes the rocket boots and crouch easier to trigger.",
     "moveDeadZone": 0.2,
     "moveDeadZone_comment": "How far the move stick must be pushed sideways (0 = centre, 1 = edge) before the commando moves.",
@@ -157,7 +157,7 @@
     "inheritPlayerVelocity_comment": "Share of the thrower's own movement added to the throw (0 = none, 1 = all).",
     "bounciness": 0.3,
     "bounciness_comment": "Speed kept after bouncing off the ground (0 = stops dead, 1 = perfect bounce).",
-    "fragFuseSeconds": 2.2,
+    "fragFuseSeconds": 1.5,
     "fragFuseSeconds_comment": "Time from throw to explosion (smoke grenades pop after the same time).",
     "fragRadius": 2.2,
     "fragDamage": 250,
@@ -203,11 +203,11 @@
 
   "weapons": {
     "_comment": "Per weapon: damage per bullet; pellets per shot (shotgun); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest); size = how big the gun looks in the commando's hands (1 = as drawn, 1.2 = 20% bigger, 0.8 = 20% smaller; the hands stay on the gun).",
-    "pistol":  { "damage": 18, "pellets": 1, "spreadDeg": 2,  "fireInterval": 0.28, "magSize": 12, "reserveMax": -1,  "reloadSeconds": 1.0, "range": 13, "scope": 1, "size": 1.0 },
-    "smg":     { "damage": 9,  "pellets": 1, "spreadDeg": 6,  "fireInterval": 0.07, "magSize": 32, "reserveMax": 128, "reloadSeconds": 1.4, "range": 11, "scope": 3, "size": 1.0 },
+    "pistol":  { "damage": 18, "pellets": 1, "spreadDeg": 2,  "fireInterval": 0.28, "magSize": 12, "reserveMax": -1,  "reloadSeconds": 1.0, "range": 13, "scope": 1, "size": 0.5 },
+    "smg":     { "damage": 9,  "pellets": 1, "spreadDeg": 6,  "fireInterval": 0.07, "magSize": 32, "reserveMax": 128, "reloadSeconds": 1.4, "range": 11, "scope": 3, "size": 0.7 },
     "ak":      { "damage": 15, "pellets": 1, "spreadDeg": 3,  "fireInterval": 0.12, "magSize": 30, "reserveMax": 90,  "reloadSeconds": 1.6, "range": 15, "scope": 4, "size": 1.0 },
-    "shotgun": { "damage": 11, "pellets": 7, "spreadDeg": 16, "fireInterval": 0.8,  "magSize": 6,  "reserveMax": 24,  "reloadSeconds": 2.0, "range": 7, "scope": 2, "size": 1.0 },
-    "sniper":  { "damage": 90, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.3,  "magSize": 5,  "reserveMax": 15,  "reloadSeconds": 2.2, "range": 32, "scope": 7, "size": 1.0 },
-    "rpg":     { "damage": 95, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.6,  "magSize": 1,  "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6, "size": 1.0 }
+    "shotgun": { "damage": 11, "pellets": 7, "spreadDeg": 16, "fireInterval": 0.8,  "magSize": 6,  "reserveMax": 24,  "reloadSeconds": 2.0, "range": 7, "scope": 2, "size": 0.8 },
+    "sniper":  { "damage": 90, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.3,  "magSize": 5,  "reserveMax": 15,  "reloadSeconds": 2.2, "range": 32, "scope": 7, "size": 1.5 },
+    "rpg":     { "damage": 95, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.6,  "magSize": 1,  "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6, "size": 1.3 }
   }
 }
