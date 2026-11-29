@@ -269,6 +269,31 @@
     "size_comment": "Size of the blade (1 = as drawn, scaled with player.size)."
   },
 
+  "online": {
+    "_comment": "Online play through Unity Gaming Services (anonymous sign-in, Lobby rooms, Relay). A player's phone hosts, like on LAN. LAN play never needs any of this.",
+    "enabled": true,
+    "enabled_comment": "false = the Online and Custom tiles say online play is switched off (LAN still works).",
+    "environment": "production",
+    "environment_comment": "Unity Gaming Services environment name (from the Unity Dashboard).",
+    "maxPlayers": 8,
+    "maxPlayers_comment": "Most players an online room can hold (2-12). The host phone sends the game to every player, so keep it modest on mobile data.",
+    "signInTimeoutSeconds": 10,
+    "connectTimeoutSeconds": 15,
+    "timeouts_comment": "How long to wait for signing in, and for creating or joining a room, before showing 'Couldn't connect'.",
+    "roomListRefreshSeconds": 6,
+    "roomListRefreshSeconds_comment": "How often the Online room list refreshes itself (3-60; the Lobby service limits how often rooms can be listed).",
+    "lobbyHeartbeatSeconds": 15,
+    "lobbyHeartbeatSeconds_comment": "How often the host tells the Lobby its room is still open (6-25; a room closes after 30 s without one).",
+    "relayProtocol": "dtls",
+    "relayProtocol_comment": "dtls = encrypted (recommended), udp = plain, wss = WebSockets.",
+    "relayRegion": "",
+    "relayRegion_comment": "Empty = the host's phone measures every Relay region and picks the best (everyone in the match uses the host's region). Or force one: asia-south1 (Mumbai), asia-southeast1 (Singapore), asia-northeast1 (Tokyo).",
+    "debugPanel": true,
+    "debugPanel_comment": "Shows the tester Network test panel in Settings (ping to each Relay region and the region in use). Turn off for release.",
+    "servers": [],
+    "servers_comment": "Phase 2: our own dedicated servers, one line each, e.g. { \"id\": \"blr1\", \"name\": \"Bangalore\", \"region\": \"south-india\", \"address\": \"203.0.113.10:7777\", \"enabled\": true }. Not used yet."
+  },
+
   "weapons": {
     "_comment": "Per weapon: damage per bullet; pellets per shot (shotguns); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest); size = how big the gun looks in the commando's hands (1 = as drawn: the guns are drawn to scale; the hands stay on the gun). Names: deagle = Desert Eagle, m1911 = Colt M1911, revolver, uzi, mp5, ump45, ak47, m416, scarl = SCAR-L, spas12 = SPAS-12, dbshotgun = Double-Barrel, awm, rpg7 = RPG-7 (rocket), laser = Laser Gun (see laser), cutter = Cutter Gun (see cutter).",
     "deagle":    { "damage": 30, "pellets": 1, "spreadDeg": 2,   "fireInterval": 0.4,   "magSize": 7,   "reserveMax": -1,  "reloadSeconds": 1.3, "range": 14, "scope": 1, "size": 1.0 },
