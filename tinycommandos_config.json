@@ -1,6 +1,7 @@
 {
   "_comment": "Tiny Commandos: Militia Warfare - game tuning. Change the numbers, keep the key names. Keys ending in _comment are notes for people; the game ignores them. Distances are in units (a commando is about 1.3 units tall), times in seconds, speeds in units per second. Values outside safe limits are clamped by the game. In a match, every player uses the HOST's values.",
-  "version": 1,
+  "version": 2,
+  "_trial_comment": "v2 TRIAL - movement retuned toward Mini Militia feel (momentum, curved jetpack climbs, lighter gravity, wider view, stronger lean and smoke). Changed from v1: player.airSpeed 3.0 -> 3.5; player.airControl 30 -> 6; player.gravity 6 -> 3.5; player.maxFallSpeed 6 -> 4.5; controls.moveSensitivity 0.5 -> 1.2; camera.normalViewHeight 2.5 -> 3.5; jetpack.thrustAcceleration 8 -> 3; jetpack.slowDownAcceleration 3 -> 2; jetpack.maxRiseSpeed 1.5 -> 2.8; jetpack.thrustRampSeconds 0.18 -> 0.25; jetpack.thrustFadeSeconds 0.2 -> 0.35; jetpack.sideAcceleration 16 -> 6; jetpack.sideDeceleration 9 -> 2.5; flight.maxBodyTiltDeg 35 -> 50; flight.bootFxScale 1.0 -> 1.3; flight.smokePuffsPerSecond 26 -> 34; flight.smokeLifetime 0.8 -> 1.3; flight.smokeStartSize 0.14 -> 0.1; flight.smokeEndSize 0.55 -> 0.35; flight.smokeOpacity 0.45 -> 0.6. Revert any line to its v1 value if it feels wrong.",
   "version_comment": "Bump this when you change the file, so it's easy to tell versions apart.",
 
   "player": {
@@ -8,13 +9,13 @@
     "maxHealth": 100,
     "walkSpeed": 3.0,
     "walkSpeed_comment": "Walking speed on the ground.",
-    "airSpeed": 3.0,
+    "airSpeed": 3.5,
     "airSpeed_comment": "Top sideways speed while flying or falling.",
-    "airControl": 30,
+    "airControl": 6,
     "airControl_comment": "How quickly the sideways speed can change while in the air (units/s per second). Higher = snappier steering when flying.",
-    "gravity": 6,
+    "gravity": 3.5,
     "gravity_comment": "Downward pull when the rocket boots are off (units/s per second). Earth-like is 9.8; the old value was 29.4. Lower = floatier.",
-    "maxFallSpeed": 6,
+    "maxFallSpeed": 4.5,
     "maxFallSpeed_comment": "Players never fall faster than this.",
     "spawnProtectionSeconds": 2,
     "spawnProtectionSeconds_comment": "After respawning, a player can't be hurt for this long (they blink).",
@@ -53,7 +54,7 @@
     "aimGuideMarkLength_comment": "Length and thickness of each line.",
     "aimGuideOpacity": 0.8,
     "aimGuideOpacity_comment": "0 = invisible, 1 = solid white. Each line further out is a little fainter.",
-    "moveSensitivity": 0.5,
+    "moveSensitivity": 1.2,
     "moveSensitivity_comment": "Move stick sensitivity: 1 = you push to the edge for full speed; 1.5 = about two thirds of the way is already full speed; below 1 = you can't quite reach full speed. Also makes the rocket boots and crouch easier to trigger.",
     "moveDeadZone": 0.3,
     "moveDeadZone_comment": "How far the move stick must be pushed sideways (0 = centre, 1 = edge) before the commando moves.",
@@ -67,7 +68,7 @@
 
   "camera": {
     "_comment": "How much of the map the player sees, and the scope. Tune these on the reference phone; other screens are fitted automatically (see referenceAspect).",
-    "normalViewHeight": 2.5,
+    "normalViewHeight": 3.5,
     "normalViewHeight_comment": "Height of the view at 1x, in units, on the reference phone. A commando is ~1.3 units tall; the map is about 13 tall. Smaller = closer. (8.04 = the old 3x view at 6.0.)",
     "referenceAspect": 2.2,
     "referenceAspect_comment": "Screen shape of the phone used for tuning: long side / short side (e.g. 2400 x 1080 = 2.22, 3168 x 1440 = 2.2). Every other phone or tablet is fitted so it shows at least the same width and height of the map as the reference phone - never less.",
@@ -89,11 +90,11 @@
     "regainDelaySeconds_comment": "Wait after the boots switch off before fuel starts coming back.",
     "minFuelToStart": 3,
     "minFuelToStart_comment": "The boots won't start with less fuel than this (stops sputtering on an empty tank).",
-    "thrustAcceleration": 8,
+    "thrustAcceleration": 3,
     "thrustAcceleration_comment": "How quickly the boots speed the player up toward the speed the stick asks for (e.g. into a climb).",
-    "slowDownAcceleration": 3,
+    "slowDownAcceleration": 2,
     "slowDownAcceleration_comment": "How quickly a climb eases off when the stick rolls toward a hover or descent. Lower = softer.",
-    "maxRiseSpeed": 1.5,
+    "maxRiseSpeed": 2.8,
     "maxRiseSpeed_comment": "Climbing speed with the stick between 11 and 1 o'clock.",
     "clock_comment": "Angles below are measured from straight up: 30 = 1 o'clock (or 11), 60 = 2 (or 10), 90 = 3 (or 9), 120 = 4 (or 8), 150 = 5 (or 7).",
     "startHalfAngleDeg": 30,
@@ -117,6 +118,147 @@
     "smooth_comment": "Smoothness. Set stickSmoothingSeconds, thrustRampSeconds and thrustFadeSeconds to 0, slowDownAcceleration to thrustAcceleration, and sideAcceleration / sideDeceleration to player.airControl for the old, snappier feel.",
     "stickSmoothingSeconds": 0.1,
     "stickSmoothingSeconds_comment": "The boots follow the stick angle smoothed over about this long, so a twitchy thumb doesn't jerk the flight. Higher = smoother but slower to respond.",
+    "thrustRampSeconds": 0.25,
+    "thrustRampSeconds_comment": "The boots build up to full push over this long after starting.",
+    "thrustFadeSeconds": 0.35,
+    "thrustFadeSeconds_comment": "After letting go, the push fades out over this long instead of cutting off (no fuel is used while fading).",
+    "sideAcceleration": 6,
+    "sideDeceleration": 2.5,
+    "sideAcceleration_comment": "While the boots fire: how quickly sideways speed builds up toward the stick (sideAcceleration) and dies away when you ease off or turn (sideDeceleration). Lower = gliding, smoother turns. Without the boots, player.airControl applies."
+  },
+
+  "flight": {
+    "_comment": "How the commando looks while in the air. Looks only - doesn't change movement.",
+    "maxBodyTiltDeg": 50,
+    "maxBodyTiltDeg_comment": "Lean toward the direction of travel when flying sideways (full lean at airSpeed). No lean while going down (sinking or falling). 30 = head at 1 o'clock (or 11 when flying left), 60 = 2 o'clock (or 10), 0 = no lean.",
+    "tiltSpeed": 7,
+    "tiltSpeed_comment": "How quickly the body leans and straightens up again. Higher = quicker.",
+    "legCycleSpeed": 9,
+    "legCycleSpeed_comment": "Speed of the slow 'walking' leg motion in the air that makes the commando look like he's balancing.",
+    "legSwingDeg": 24,
+    "legSwingDeg_comment": "How far the legs swing in that motion (degrees).",
+    "bootFxScale": 1.3,
+    "bootFxFps": 24,
+    "bootFx_comment": "The rocket-boot fire (climbing / hovering) and smoke (descending, never on the ground) animations: bootFxScale = their size (1 = as drawn), bootFxFps = animation speed in frames per second.",
+    "smokeTrail": true,
+    "smokeTrail_comment": "true = rocket boots leave a smoke trail, false = flames only.",
+    "smokePuffsPerSecond": 34,
+    "smokePuffsPerSecond_comment": "Puffs per second from each boot. Lower if older phones slow down with many players flying.",
+    "smokeLifetime": 1.3,
+    "smokeLifetime_comment": "How long each puff stays before fading away.",
+    "smokeStartSize": 0.1,
+    "smokeEndSize": 0.35,
+    "smokeEndSize_comment": "Puffs grow from smokeStartSize to smokeEndSize while they fade.",
+    "smokeOpacity": 0.6,
+    "smokeOpacity_comment": "0 = invisible, 1 = solid."
+  },
+
+  "throwables": {
+    "_comment": "Grenades and smoke grenades. They leave the hand at throwSpeed in the aim direction, then gravity bends the path into an arc.",
+    "throwSpeed": 13,
+    "throwSpeed_comment": "Throw speed. Higher = flatter, longer throws.",
+    "gravity": 14,
+    "gravity_comment": "Downward pull on thrown grenades (units/s per second). Lower = straighter path toward where you aim.",
+    "inheritPlayerVelocity": 0.3,
+    "inheritPlayerVelocity_comment": "Share of the thrower's own movement added to the throw (0 = none, 1 = all).",
+    "bounciness": 0.3,
+    "bounciness_comment": "Speed kept after bouncing off the ground (0 = stops dead, 1 = perfect bounce).",
+    "fragFuseSeconds": 1.5,
+    "fragFuseSeconds_comment": "Time from throw to explosion (smoke grenades pop after the same time).",
+    "fragRadius": 2.2,
+    "fragDamage": 250,
+    "fragDamage_comment": "Damage at the centre of the blast; it falls off toward the edge of fragRadius. Throwers take half damage from their own grenade.",
+    "smokeRadius": 2.8,
+    "smokeDurationSeconds": 7,
+    "startFrags": 2,
+    "startSmokes": 1,
+    "startFrags_comment": "Grenades each player starts with (they come back on respawn)."
+  },
+
+  "melee": {
+    "_comment": "The melee button: the player gets a short speed boost and swings the gun from 12 o'clock down to 3 o'clock, hitting at head height toward the side they face.",
+    "damage": 100,
+    "range": 0.85,
+    "range_comment": "Reach in front of the player's head.",
+    "cooldownSeconds": 0.55,
+    "knockback": 6,
+    "knockback_comment": "How hard a hit shoves the enemy back.",
+    "autoMeleeWhenClose": false,
+    "autoMeleeWhenClose_comment": "true = firing while right next to an enemy strikes with the gun instead of shooting. false = only the melee button strikes.",
+    "boostSeconds": 1,
+    "boostMultiplier": 1.35,
+    "boost_comment": "Pressing melee gives a short burst of speed: walking and flying sideways go boostMultiplier times faster (1.35 = 35% faster) for boostSeconds. 1 = no boost."
+  },
+
+  "rocket": {
+    "_comment": "Rocket launcher projectile (damage is in weapons.rpg).",
+    "speed": 15,
+    "blastRadius": 2
+  },
+
+  "pickups": {
+    "_comment": "Things lying on the map.",
+    "medkitDropEverySeconds": 120,
+    "medkitDropJitterSeconds": 20,
+    "medkitDrop_comment": "A health pack drops at a random spot every medkitDropEverySeconds, give or take medkitDropJitterSeconds (120 +/- 20 = every 100-140 s). Never more than one on the map.",
+    "medkitHeal": 60,
+    "respawnSeconds": 20,
+    "respawnSeconds_comment": "After a weapon spot's gun is taken, used to refill or expires, a new random gun (SMG, shotgun or AK) appears there this many seconds later.",
+    "weaponLifetimeSeconds": 45,
+    "weaponLifetimeSeconds_comment": "A gun lying on the map that nobody takes disappears after this long (including a gun a player swapped away).",
+    "groundItemScale": 0.5,
+    "groundItemScale_comment": "Fixed size of every gun and health pack lying on the map (0.5 = the AK's size when this was set). Not affected by player.size or the weapons' size."
+  },
+
+  "airdrop": {
+    "_comment": "Airdrops: a crate floats down under a parachute at a random spot with an airdrop-only weapon inside. Pick it up with the PICK button like any gun.",
+    "enabled": true,
+    "everySeconds": 120,
+    "jitterSeconds": 15,
+    "every_comment": "An airdrop comes every everySeconds, give or take jitterSeconds (120 +/- 15 = every 105-135 s).",
+    "warningSeconds": 6,
+    "warningSeconds_comment": "'AIRDROP ARRIVING...' shows on everyone's screen this many seconds before the crate appears.",
+    "fallSeconds": 7,
+    "dropHeight": 9,
+    "fall_comment": "The crate starts dropHeight units above where it lands and takes fallSeconds to come down, swaying under the parachute (swayDeg each way). The parachute folds away when it lands.",
+    "swayDeg": 9,
+    "crateSize": 0.45,
+    "crateSize_comment": "Width of the crate on the ground, in units.",
+    "lifetimeSeconds": 60,
+    "lifetimeSeconds_comment": "A crate nobody opens disappears after this long.",
+    "weapons": "awm,rpg7",
+    "weapons_comment": "What a crate can hold, picked at random (comma separated weapon names, see the weapons group). These weapons never lie on the ground; only those the map allows (loadout.mapWeapons) are used."
+  },
+
+  "feedback": {
+    "_comment": "Phone vibration.",
+    "vibrateWhenHit": false,
+    "vibrateWhenHit_comment": "true = the phone vibrates when you're hit (if the player also has Vibration on in Settings)."
+  },
+
+  "loadout": {
+    "_comment": "What players carry: a pistol plus up to two main guns (one in the hands, one on the shoulder). The weapon button switches hand -> shoulder -> pistol. PICK takes a gun from the ground (a pistol replaces the pistol; a main gun fills an empty slot, otherwise replaces the gun in hand). Desert Eagle, M1911, Revolver and Uzi can be carried dual, any two together (two of the same, or mixed like Desert Eagle + Uzi): hold one, stand by another and tap DUAL.",
+    "startPistol": "m1911",
+    "startMain": "ak47",
+    "start_comment": "What everyone spawns with (weapon names from the weapons group). startPistol must be deagle, m1911 or revolver; startMain \"\" = pistol only.",
+    "dualFireIntervalShare": 0.6,
+    "dualFireIntervalShare_comment": "Dual guns fire in turn, each with its own damage, magazine and spare ammo. Each gun fires at its own fireInterval x 2 x this, so a pair of the same gun fires every fireInterval x this (0.6 = 40% faster than one); in a mixed pair the faster gun keeps its pace. Reload refills both, taking as long as the slower one.",
+    "mapWeapons": [
+      { "map": "map01", "weapons": "deagle,m1911,revolver,uzi,mp5,ump45,ak47,m416,scarl,spas12,dbshotgun,awm,rpg7,laser,cutter" }
+    ],
+    "mapWeapons_comment": "Weapons available on each map (map = the map's id, Guard Post is map01; weapons = comma separated names). Only these appear on the ground and in airdrops on that map. A map without an entry gets every weapon."
+  },
+
+  "laser": {
+    "_comment": "Laser Gun: a continuous beam while firing. Its weapons.laser entry: magSize = battery (100 = full), each beam tick (fireInterval) uses 1; reloadSeconds = recharge time when empty; range = beam length.",
+    "damagePerSecond": 70,
+    "damagePerSecond_comment": "Damage per second to a player standing in the beam (applied every fireInterval).",
+    "beamWidth": 0.05,
+    "beamWidth_comment": "Thickness of the beam's bright core, in units (the glow is wider)."
+  },
+
+  "cutter": {
+    "_comment": "Cutter Gun: fires a spinning blade that cuts players it touches (weapons.cutter.damage), bounces off them and off walls, and explodes after fuseSeconds sn't jerk the flight. Higher = smoother but slower to respond.",
     "thrustRampSeconds": 0.18,
     "thrustRampSeconds_comment": "The boots build up to full push over this long after starting.",
     "thrustFadeSeconds": 0.2,
