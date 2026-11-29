@@ -136,8 +136,9 @@
     "legCycleSpeed_comment": "Speed of the slow 'walking' leg motion in the air that makes the commando look like he's balancing.",
     "legSwingDeg": 24,
     "legSwingDeg_comment": "How far the legs swing in that motion (degrees).",
-    "flameScale": 1.7,
-    "flameScale_comment": "Size of the rocket-boot flames (1 = the original size, 1.7 = 70% bigger).",
+    "bootFxScale": 1.0,
+    "bootFxFps": 24,
+    "bootFx_comment": "The rocket-boot fire (climbing / hovering) and smoke (descending, never on the ground) animations: bootFxScale = their size (1 = as drawn), bootFxFps = animation speed in frames per second.",
     "smokeTrail": true,
     "smokeTrail_comment": "true = rocket boots leave a smoke trail, false = flames only.",
     "smokePuffsPerSecond": 26,
@@ -209,7 +210,7 @@
   },
 
   "airdrop": {
-    "_comment": "The sniper rifle and the rocket launcher only come in airdrops: a crate floats down under a parachute at a random spot. Pick it up with the PICK button like any gun.",
+    "_comment": "Airdrops: a crate floats down under a parachute at a random spot with an airdrop-only weapon inside. Pick it up with the PICK button like any gun.",
     "enabled": true,
     "everySeconds": 120,
     "jitterSeconds": 15,
@@ -224,9 +225,8 @@
     "crateSize_comment": "Width of the crate on the ground, in units.",
     "lifetimeSeconds": 60,
     "lifetimeSeconds_comment": "A crate nobody opens disappears after this long.",
-    "sniper": true,
-    "rpg": true,
-    "contents_comment": "What a crate can hold, picked at random (at least one must be true)."
+    "weapons": "awm,rpg7",
+    "weapons_comment": "What a crate can hold, picked at random (comma separated weapon names, see the weapons group). These weapons never lie on the ground; only those the map allows (loadout.mapWeapons) are used."
   },
 
   "feedback": {
@@ -235,13 +235,56 @@
     "vibrateWhenHit_comment": "true = the phone vibrates when you're hit (if the player also has Vibration on in Settings)."
   },
 
+  "loadout": {
+    "_comment": "What players carry: a pistol plus up to two main guns (one in the hands, one on the shoulder). The weapon button switches hand -> shoulder -> pistol. PICK takes a gun from the ground (a pistol replaces the pistol; a main gun fills an empty slot, otherwise replaces the gun in hand). Desert Eagle, M1911, Revolver and Uzi can be carried dual: stand by a second one and tap DUAL.",
+    "startPistol": "m1911",
+    "startMain": "ak47",
+    "start_comment": "What everyone spawns with (weapon names from the weapons group). startPistol must be deagle, m1911 or revolver; startMain \"\" = pistol only.",
+    "dualFireIntervalShare": 0.6,
+    "dualFireIntervalShare_comment": "Dual guns fire in turn, so the time between shots is multiplied by this (0.6 = 40% faster). Their magazine is twice as big.",
+    "mapWeapons": [
+      { "map": "map01", "weapons": "deagle,m1911,revolver,uzi,mp5,ump45,ak47,m416,scarl,spas12,dbshotgun,awm,rpg7,laser,cutter" }
+    ],
+    "mapWeapons_comment": "Weapons available on each map (map = the map's id, Guard Post is map01; weapons = comma separated names). Only these appear on the ground and in airdrops on that map. A map without an entry gets every weapon."
+  },
+
+  "laser": {
+    "_comment": "Laser Gun: a continuous beam while firing. Its weapons.laser entry: magSize = battery (100 = full), each beam tick (fireInterval) uses 1; reloadSeconds = recharge time when empty; range = beam length.",
+    "damagePerSecond": 70,
+    "damagePerSecond_comment": "Damage per second to a player standing in the beam (applied every fireInterval).",
+    "beamWidth": 0.05,
+    "beamWidth_comment": "Thickness of the beam's bright core, in units (the glow is wider)."
+  },
+
+  "cutter": {
+    "_comment": "Cutter Gun: fires a spinning blade that cuts players it touches (weapons.cutter.damage), bounces off them and off walls, and explodes after fuseSeconds (or after its last bounce).",
+    "speed": 8,
+    "gravity": 0,
+    "gravity_comment": "0 = the blade flies straight; higher = it drops.",
+    "bounces": 5,
+    "fuseSeconds": 1.6,
+    "blastRadius": 1.3,
+    "blastDamage": 55,
+    "size": 1.0,
+    "size_comment": "Size of the blade (1 = as drawn, scaled with player.size)."
+  },
+
   "weapons": {
-    "_comment": "Per weapon: damage per bullet; pellets per shot (shotgun); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest); size = how big the gun looks in the commando's hands (1 = as drawn, 1.2 = 20% bigger, 0.8 = 20% smaller; the hands stay on the gun).",
-    "pistol":  { "damage": 18, "pellets": 1, "spreadDeg": 2,  "fireInterval": 0.28, "magSize": 12, "reserveMax": -1,  "reloadSeconds": 1.0, "range": 13, "scope": 1, "size": 0.5 },
-    "smg":     { "damage": 9,  "pellets": 1, "spreadDeg": 6,  "fireInterval": 0.07, "magSize": 32, "reserveMax": 128, "reloadSeconds": 1.4, "range": 11, "scope": 3, "size": 0.7 },
-    "ak":      { "damage": 15, "pellets": 1, "spreadDeg": 3,  "fireInterval": 0.12, "magSize": 30, "reserveMax": 90,  "reloadSeconds": 1.6, "range": 15, "scope": 4, "size": 1.0 },
-    "shotgun": { "damage": 11, "pellets": 7, "spreadDeg": 16, "fireInterval": 0.8,  "magSize": 6,  "reserveMax": 24,  "reloadSeconds": 2.0, "range": 7, "scope": 2, "size": 0.8 },
-    "sniper":  { "damage": 90, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.3,  "magSize": 5,  "reserveMax": 15,  "reloadSeconds": 2.2, "range": 32, "scope": 7, "size": 1.5 },
-    "rpg":     { "damage": 95, "pellets": 1, "spreadDeg": 0,  "fireInterval": 1.6,  "magSize": 1,  "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6, "size": 1.3 }
+    "_comment": "Per weapon: damage per bullet; pellets per shot (shotguns); spreadDeg = random aim error; fireInterval = seconds between shots (lower = faster); magSize = bullets per magazine; reserveMax = spare bullets (-1 = unlimited); reloadSeconds; range = how far bullets reach; scope = the highest scope level the scope button can reach with this gun (1 = no scope, 7 = widest); size = how big the gun looks in the commando's hands (1 = as drawn: the guns are drawn to scale; the hands stay on the gun). Names: deagle = Desert Eagle, m1911 = Colt M1911, revolver, uzi, mp5, ump45, ak47, m416, scarl = SCAR-L, spas12 = SPAS-12, dbshotgun = Double-Barrel, awm, rpg7 = RPG-7 (rocket), laser = Laser Gun (see laser), cutter = Cutter Gun (see cutter).",
+    "deagle":    { "damage": 30, "pellets": 1, "spreadDeg": 2,   "fireInterval": 0.4,   "magSize": 7,   "reserveMax": -1,  "reloadSeconds": 1.3, "range": 14, "scope": 1, "size": 1.0 },
+    "m1911":     { "damage": 20, "pellets": 1, "spreadDeg": 2,   "fireInterval": 0.28,  "magSize": 8,   "reserveMax": -1,  "reloadSeconds": 1.1, "range": 13, "scope": 1, "size": 1.0 },
+    "revolver":  { "damage": 38, "pellets": 1, "spreadDeg": 1.5, "fireInterval": 0.55,  "magSize": 6,   "reserveMax": -1,  "reloadSeconds": 1.8, "range": 15, "scope": 1, "size": 1.0 },
+    "uzi":       { "damage": 8,  "pellets": 1, "spreadDeg": 7,   "fireInterval": 0.06,  "magSize": 32,  "reserveMax": 128, "reloadSeconds": 1.4, "range": 10, "scope": 2, "size": 1.0 },
+    "mp5":       { "damage": 10, "pellets": 1, "spreadDeg": 4,   "fireInterval": 0.075, "magSize": 30,  "reserveMax": 120, "reloadSeconds": 1.5, "range": 12, "scope": 3, "size": 1.0 },
+    "ump45":     { "damage": 12, "pellets": 1, "spreadDeg": 4,   "fireInterval": 0.09,  "magSize": 25,  "reserveMax": 100, "reloadSeconds": 1.5, "range": 12, "scope": 3, "size": 1.0 },
+    "ak47":      { "damage": 15, "pellets": 1, "spreadDeg": 3.5, "fireInterval": 0.11,  "magSize": 30,  "reserveMax": 90,  "reloadSeconds": 1.6, "range": 15, "scope": 4, "size": 1.0 },
+    "m416":      { "damage": 14, "pellets": 1, "spreadDeg": 2.5, "fireInterval": 0.095, "magSize": 30,  "reserveMax": 120, "reloadSeconds": 1.6, "range": 16, "scope": 4, "size": 1.0 },
+    "scarl":     { "damage": 16, "pellets": 1, "spreadDeg": 2.5, "fireInterval": 0.1,   "magSize": 30,  "reserveMax": 90,  "reloadSeconds": 1.7, "range": 17, "scope": 4, "size": 1.0 },
+    "spas12":    { "damage": 11, "pellets": 7, "spreadDeg": 16,  "fireInterval": 0.8,   "magSize": 8,   "reserveMax": 24,  "reloadSeconds": 2.2, "range": 7,  "scope": 2, "size": 1.0 },
+    "dbshotgun": { "damage": 13, "pellets": 8, "spreadDeg": 20,  "fireInterval": 0.45,  "magSize": 2,   "reserveMax": 20,  "reloadSeconds": 1.8, "range": 6,  "scope": 2, "size": 1.0 },
+    "awm":       { "damage": 95, "pellets": 1, "spreadDeg": 0,   "fireInterval": 1.4,   "magSize": 5,   "reserveMax": 15,  "reloadSeconds": 2.4, "range": 34, "scope": 7, "size": 1.0 },
+    "rpg7":      { "damage": 95, "pellets": 1, "spreadDeg": 0,   "fireInterval": 1.6,   "magSize": 1,   "reserveMax": 4,   "reloadSeconds": 1.8, "range": 40, "scope": 6, "size": 1.0 },
+    "laser":     { "damage": 0,  "pellets": 1, "spreadDeg": 0,   "fireInterval": 0.1,   "magSize": 100, "reserveMax": -1,  "reloadSeconds": 2.5, "range": 18, "scope": 3, "size": 1.0 },
+    "cutter":    { "damage": 45, "pellets": 1, "spreadDeg": 0,   "fireInterval": 0.7,   "magSize": 3,   "reserveMax": 12,  "reloadSeconds": 1.8, "range": 20, "scope": 2, "size": 1.0 }
   }
 }
