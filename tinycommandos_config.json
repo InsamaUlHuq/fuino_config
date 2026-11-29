@@ -87,7 +87,7 @@
     "regainDelaySeconds_comment": "Wait after the boots switch off before fuel starts coming back.",
     "minFuelToStart": 3,
     "minFuelToStart_comment": "The boots won't start with less fuel than this (stops sputtering on an empty tank).",
-    "thrustAcceleration": 6,
+    "thrustAcceleration": 8,
     "thrustAcceleration_comment": "How quickly the boots speed the player up toward the speed the stick asks for (e.g. into a climb).",
     "slowDownAcceleration": 3,
     "slowDownAcceleration_comment": "How quickly a climb eases off when the stick rolls toward a hover or descent. Lower = softer.",
