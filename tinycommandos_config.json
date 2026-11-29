@@ -21,7 +21,9 @@
     "size": 0.5,
     "size_comment": "How big the commando is compared to the map: drawing and hitbox together (1 = as drawn on the character sheet, 1.1 = 10% taller, 0.9 = 10% shorter). Guns, hands and name tags follow. Bigger players fit through fewer gaps.",
     "crouchWalkSpeed": 1.5,
-    "crouchWalkSpeed_comment": "Walking speed while crouched (push the move stick down and to a side). Standing walk is walkSpeed."
+    "crouchWalkSpeed_comment": "Walking speed while crouched (push the move stick down and to a side). Standing walk is walkSpeed.",
+    "crouchDamageShare": 0.6,
+    "crouchDamageShare_comment": "A crouched player takes this share of bullet damage (0.6 = 40% less; 1 = no difference). Explosions, rockets and melee hit as normal."
   },
 
   "world": {
@@ -76,7 +78,7 @@
   },
 
   "jetpack": {
-    "_comment": "Rocket boots. To START them the move stick must point between 11 and 1 o'clock. Once flying, the stick can roll down to 8 / 4 o'clock: at 12 they climb, toward 3 / 9 the climb eases into a hover that holds height, and toward 8 / 4 they let the player sink gently. Beyond 8 / 4 (or letting go) they switch off. Fuel drains by how hard they work and comes back slowly whenever they're off (in the air or on the ground) - landing does NOT refill it.",
+    "_comment": "Rocket boots. To START them the move stick must point between 11 and 1 o'clock. Once flying, the stick can roll down to 8 / 4 o'clock: at 12 they climb, toward 3 / 9 the climb eases into a hover that holds height, and toward 8 / 4 they let the player sink gently. Past 8 / 4 their push fades out smoothly (see fadeEndAngleDeg); letting go switches them off. Fuel drains by how hard they work and comes back slowly whenever they're off (in the air or on the ground) - landing does NOT refill it.",
     "fuelMax": 140,
     "fuelMax_comment": "Size of the fuel tank (the blue bar under health).",
     "drainPerSecond": 20,
@@ -97,11 +99,13 @@
     "startHalfAngleDeg": 30,
     "startHalfAngleDeg_comment": "Zone that STARTS the boots: 30 = between 11 and 1 o'clock. Inside this zone they always give a full climb.",
     "flyHalfAngleDeg": 120,
-    "flyHalfAngleDeg_comment": "Zone that KEEPS them on once flying: 120 = from 8 round to 4 o'clock.",
+    "flyHalfAngleDeg_comment": "Full control zone once flying: 120 = from 8 round to 4 o'clock (slowest descent at its edge). Beyond it the push fades out up to fadeEndAngleDeg.",
     "hoverAngleDeg": 90,
     "hoverAngleDeg_comment": "Stick angle where the boots just hold height (hover): 90 = 3 / 9 o'clock. Between the start zone and here the climb fades smoothly.",
     "descentSpeed": 1.5,
     "descentSpeed_comment": "Sinking speed at the edge of the flying zone (8 / 4 o'clock). Slower than a free fall (maxFallSpeed).",
+    "fadeEndAngleDeg": 165,
+    "fadeEndAngleDeg_comment": "No sudden cut-off past 4 / 8 o'clock (flyHalfAngleDeg): from there the push fades smoothly, so the descent speeds up gradually toward a free fall, and the boots only switch off at this angle (165 = just short of 6 o'clock; 180 = straight down). Set it equal to flyHalfAngleDeg for the old hard cut-off.",
     "hoverFuelShare": 0.5,
     "hoverFuelShare_comment": "Fuel use while hovering, as a share of a full climb (0.5 = half).",
     "descentFuelShare": 0.2,
@@ -166,17 +170,22 @@
     "smokeDurationSeconds": 7,
     "startFrags": 2,
     "startSmokes": 1,
-    "startFrags_comment": "Grenades each player starts with (also what ammo boxes top up to)."
+    "startFrags_comment": "Grenades each player starts with (they come back on respawn)."
   },
 
   "melee": {
-    "_comment": "The melee button (or firing at an enemy right next to you): the player swings the gun from 12 o'clock down to 3 o'clock and hits at head height toward the side they face.",
+    "_comment": "The melee button: the player gets a short speed boost and swings the gun from 12 o'clock down to 3 o'clock, hitting at head height toward the side they face.",
     "damage": 100,
     "range": 0.85,
     "range_comment": "Reach in front of the player's head.",
     "cooldownSeconds": 0.55,
     "knockback": 6,
-    "knockback_comment": "How hard a hit shoves the enemy back."
+    "knockback_comment": "How hard a hit shoves the enemy back.",
+    "autoMeleeWhenClose": false,
+    "autoMeleeWhenClose_comment": "true = firing while right next to an enemy strikes with the gun instead of shooting. false = only the melee button strikes.",
+    "boostSeconds": 1,
+    "boostMultiplier": 1.35,
+    "boost_comment": "Pressing melee gives a short burst of speed: walking and flying sideways go boostMultiplier times faster (1.35 = 35% faster) for boostSeconds. 1 = no boost."
   },
 
   "rocket": {
@@ -192,7 +201,32 @@
     "medkitDrop_comment": "A health pack drops at a random spot every medkitDropEverySeconds, give or take medkitDropJitterSeconds (120 +/- 20 = every 100-140 s). Never more than one on the map.",
     "medkitHeal": 60,
     "respawnSeconds": 20,
-    "respawnSeconds_comment": "How long before a used weapon or ammo spot fills up again."
+    "respawnSeconds_comment": "After a weapon spot's gun is taken, used to refill or expires, a new random gun (SMG, shotgun or AK) appears there this many seconds later.",
+    "weaponLifetimeSeconds": 45,
+    "weaponLifetimeSeconds_comment": "A gun lying on the map that nobody takes disappears after this long (including a gun a player swapped away).",
+    "groundItemScale": 0.5,
+    "groundItemScale_comment": "Fixed size of every gun and health pack lying on the map (0.5 = the AK's size when this was set). Not affected by player.size or the weapons' size."
+  },
+
+  "airdrop": {
+    "_comment": "The sniper rifle and the rocket launcher only come in airdrops: a crate floats down under a parachute at a random spot. Pick it up with the PICK button like any gun.",
+    "enabled": true,
+    "everySeconds": 120,
+    "jitterSeconds": 15,
+    "every_comment": "An airdrop comes every everySeconds, give or take jitterSeconds (120 +/- 15 = every 105-135 s).",
+    "warningSeconds": 6,
+    "warningSeconds_comment": "'AIRDROP ARRIVING...' shows on everyone's screen this many seconds before the crate appears.",
+    "fallSeconds": 7,
+    "dropHeight": 9,
+    "fall_comment": "The crate starts dropHeight units above where it lands and takes fallSeconds to come down, swaying under the parachute (swayDeg each way). The parachute folds away when it lands.",
+    "swayDeg": 9,
+    "crateSize": 0.45,
+    "crateSize_comment": "Width of the crate on the ground, in units.",
+    "lifetimeSeconds": 60,
+    "lifetimeSeconds_comment": "A crate nobody opens disappears after this long.",
+    "sniper": true,
+    "rpg": true,
+    "contents_comment": "What a crate can hold, picked at random (at least one must be true)."
   },
 
   "feedback": {
