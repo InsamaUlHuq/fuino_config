@@ -18,7 +18,7 @@
     "maxFallSpeed_comment": "Players never fall faster than this.",
     "spawnProtectionSeconds": 2,
     "spawnProtectionSeconds_comment": "After respawning, a player can't be hurt for this long (they blink).",
-    "size": 1.0,
+    "size": 0.5,
     "size_comment": "How big the commando is compared to the map: drawing and hitbox together (1 = as drawn on the character sheet, 1.1 = 10% taller, 0.9 = 10% shorter). Guns, hands and name tags follow. Bigger players fit through fewer gaps.",
     "crouchWalkSpeed": 1.5,
     "crouchWalkSpeed_comment": "Walking speed while crouched (push the move stick down and to a side). Standing walk is walkSpeed."
