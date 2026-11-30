@@ -1,7 +1,7 @@
 {
-  "_comment": "Tiny Commandos: Militia Warfare - game tuning. Change the numbers, keep the key names. Keys ending in _comment are notes for people; the game ignores them. Distances are in units (a commando is about 1.3 units tall), times in seconds, speeds in units per second. Values outside safe limits are clamped by the game. In a match, every player uses the HOST's values.",
-  "version": 2,
-  "_trial_comment": "v2 TRIAL - movement retuned toward MM feel (momentum, curved jetpack climbs, lighter gravity, wider view, stronger lean and smoke). Changed from v1: player.airSpeed 3.0 -> 3.5; player.airControl 30 -> 6; player.gravity 6 -> 3.5; player.maxFallSpeed 6 -> 4.5; controls.moveSensitivity 0.5 -> 1.2; camera.normalViewHeight 2.5 -> 3.5; jetpack.thrustAcceleration 8 -> 3; jetpack.slowDownAcceleration 3 -> 2; jetpack.maxRiseSpeed 1.5 -> 2.8; jetpack.thrustRampSeconds 0.18 -> 0.25; jetpack.thrustFadeSeconds 0.2 -> 0.35; jetpack.sideAcceleration 16 -> 6; jetpack.sideDeceleration 9 -> 2.5; flight.maxBodyTiltDeg 35 -> 50; flight.bootFxScale 1.0 -> 1.3; flight.smokePuffsPerSecond 26 -> 34; flight.smokeLifetime 0.8 -> 1.3; flight.smokeStartSize 0.14 -> 0.1; flight.smokeEndSize 0.55 -> 0.35; flight.smokeOpacity 0.45 -> 0.6. Revert any line to its v1 value if it feels wrong.",
+  "_comment": "Tiny Commandos: Militia Warfare - game tuning. Change the numbers, keep the key names. Keys ending in _comment are notes for people; the game ignores them. Distances are in units (a commando is about 1.3 units tall at player.size 1, 0.65 at 0.5), times in seconds, speeds in units per second. Values outside safe limits are clamped by the game. In a match, every player uses the HOST's values.",
+  "version": 3,
+  "_trial_comment": "v3 - movement retuned toward the Inspiration Game (measured frame by frame). v2 trial (kept): player.airSpeed 3.0 -> 3.5; player.airControl 30 -> 6; player.gravity 6 -> 3.5; player.maxFallSpeed 6 -> 4.5; controls.moveSensitivity 0.5 -> 1.2; jetpack.thrustAcceleration 8 -> 3; jetpack.slowDownAcceleration 3 -> 2; jetpack.maxRiseSpeed 1.5 -> 2.8; jetpack.thrustRampSeconds 0.18 -> 0.25; jetpack.thrustFadeSeconds 0.2 -> 0.35; jetpack.sideAcceleration 16 -> 6; jetpack.sideDeceleration 9 -> 2.5; flight.maxBodyTiltDeg 35 -> 50; flight.bootFxScale 1.0 -> 1.3; flight.smokePuffsPerSecond 26 -> 34; flight.smokeLifetime 0.8 -> 1.3; flight.smokeStartSize 0.14 -> 0.1; flight.smokeEndSize 0.55 -> 0.35; flight.smokeOpacity 0.45 -> 0.6. v3: camera.normalViewHeight 3.5 -> 8.9 (values under 4 always played as 4; 8.9 shows about 30 body heights across like the Inspiration Game), plus the new momentum, jetpack force, camera and flight-feedback keys (each says its old value). Revert any line if it feels wrong.",
   "version_comment": "Bump this when you change the file, so it's easy to tell versions apart.",
 
   "player": {
@@ -12,11 +12,11 @@
     "airSpeed": 3.5,
     "airSpeed_comment": "Top sideways speed while flying or falling.",
     "airControl": 6,
-    "airControl_comment": "How quickly the sideways speed can change while in the air (units/s per second). Higher = snappier steering when flying.",
+    "airControl_comment": "How quickly the sideways speed can change while in the air without the boots (units/s per second): steering, and also slowing down when airDrag is -1. Higher = snappier steering. While the boots fire, jetpack.sideAcceleration / sideDeceleration apply.",
     "gravity": 3.5,
     "gravity_comment": "Downward pull when the rocket boots are off (units/s per second). Earth-like is 9.8; the old value was 29.4. Lower = floatier.",
     "maxFallSpeed": 4.5,
-    "maxFallSpeed_comment": "Players never fall faster than this.",
+    "maxFallSpeed_comment": "Players never fall faster than this. See fallDragStrength for easing into it instead of hitting it.",
     "spawnProtectionSeconds": 2,
     "spawnProtectionSeconds_comment": "After respawning, a player can't be hurt for this long (they blink).",
     "size": 0.5,
@@ -24,7 +24,20 @@
     "crouchWalkSpeed": 1.5,
     "crouchWalkSpeed_comment": "Walking speed while crouched (push the move stick down and to a side). Standing walk is walkSpeed.",
     "crouchDamageShare": 0.6,
-    "crouchDamageShare_comment": "A crouched player takes this share of bullet damage (0.6 = 40% less; 1 = no difference). Explosions, rockets and melee hit as normal."
+    "crouchDamageShare_comment": "A crouched player takes this share of bullet damage (0.6 = 40% less; 1 = no difference). Explosions, rockets and melee hit as normal.",
+    "momentum_comment": "Momentum: speed builds up and bleeds off instead of changing at once. The value in brackets after each key is the old behaviour.",
+    "walkAcceleration": 20,
+    "walkAcceleration_comment": "How quickly walking speeds up toward the stick's speed (units/s per second). 20 = full walkSpeed in about 0.15 s. 0 = instant, no momentum on the ground (old: 0). Lower = heavier, slidier starts.",
+    "walkDeceleration": 25,
+    "walkDeceleration_comment": "How quickly walking slows down when you ease off the stick (units/s per second). 0 = same as walkAcceleration (old: 0). Lower = slides further before stopping.",
+    "airDrag": 1.5,
+    "airDrag_comment": "In the air without the boots and with no sideways stick: how quickly sideways speed fades (units/s per second). Low = keeps drifting (1.5 takes about 2 s to stop from airSpeed), high = stops quickly. -1 = use airControl (old: -1).",
+    "landingSpeedKeep": 0.7,
+    "landingSpeedKeep_comment": "Share of sideways speed kept when touching down (0-1): 0.7 = 70% carries on and walkDeceleration slows it, 0 = stops dead. Needs walkAcceleration above 0 (old: 1, but walking was instant).",
+    "turnAroundAcceleration": 10,
+    "turnAroundAcceleration_comment": "How quickly sideways speed changes when you reverse direction, on the ground and in the air (units/s per second), so turns can be quick while starts stay soft. 0 = use the normal rate for where you are (old: 0). Higher = snappier turns.",
+    "fallDragStrength": 1.0,
+    "fallDragStrength_comment": "Falling: air drag that grows with speed so the fall eases into maxFallSpeed instead of hitting it hard (0-1). 1 = fully eased (the fall gets close to maxFallSpeed but never jolts), 0.5 = half eased then the limit, 0 = hard limit (old: 0)."
   },
 
   "world": {
@@ -68,14 +81,29 @@
 
   "camera": {
     "_comment": "How much of the map the player sees, and the scope. Tune these on the reference phone; other screens are fitted automatically (see referenceAspect).",
-    "normalViewHeight": 3.5,
-    "normalViewHeight_comment": "Height of the view at 1x, in units, on the reference phone. A commando is ~1.3 units tall; the map is about 13 tall. Smaller = closer. (8.04 = the old 3x view at 6.0.)",
+    "normalViewHeight": 8.9,
+    "normalViewHeight_comment": "Height of the view at 1x, in units, on the reference phone (4-30: smaller values play as 4). A commando is ~1.3 units tall at player.size 1 (0.65 at 0.5); the map is about 13 tall. Smaller = closer. 8.9 at referenceAspect 2.2 shows about 30 body heights across at size 0.5.",
     "referenceAspect": 2.2,
     "referenceAspect_comment": "Screen shape of the phone used for tuning: long side / short side (e.g. 2400 x 1080 = 2.22, 3168 x 1440 = 2.2). Every other phone or tablet is fitted so it shows at least the same width and height of the map as the reference phone - never less.",
     "scopeViews": [1.0, 1.17, 1.34, 1.51, 1.68, 1.85, 2.02],
     "scopeViews_comment": "View size for each scope level, in order: 1x, 2x, 3x, 4x, 5x, 6x, 7x (1.0 = normal view, 2.0 = twice as much map in each direction). The scope button steps through them up to the gun's max (weapons -> scope).",
     "zoomSpeed": 3,
-    "zoomSpeed_comment": "How quickly the view changes after tapping the scope button."
+    "zoomSpeed_comment": "How quickly the view changes after tapping the scope button.",
+    "follow_comment": "Following your commando. Old camera: followSmoothX / Y 0.167, lookAheadDistance 1.2 along the aim, lookAheadSmooth 0.167, the rest 0.",
+    "followSmoothX": 0,
+    "followSmoothY": 0,
+    "followSmooth_comment": "Seconds the camera takes to catch up with the player, sideways (X) and up/down (Y). 0 = locked: the player stays on the same screen spot (the Inspiration Game). Higher = more lag and float; the old camera was 0.167.",
+    "lookAheadDistance": 0,
+    "lookAheadSource": "none",
+    "lookAhead_comment": "The camera can look ahead of the player by lookAheadDistance units: aim = along the aim (old, swings when you turn), facing = the way the commando faces, velocity = the way they're moving (more when faster), none = no look-ahead.",
+    "lookAheadSmooth": 0.5,
+    "lookAheadSmooth_comment": "Seconds for the look-ahead (and fallLookDown) to swing round. Higher = calmer camera when you turn.",
+    "maxPlayerOffset": 0.35,
+    "maxPlayerOffset_comment": "However the camera lags or looks ahead, the player stays within this share of half the screen from the centre (0.35 = never more than 35% of the way to an edge). 0 = no limit (old: 0).",
+    "fallLookDown": 1.0,
+    "fallLookDown_comment": "Falling fast, the view slides down by up to this many units to show what's below (full at maxFallSpeed, little on slow falls). 0 = off (old: 0).",
+    "landingShake": 0.05,
+    "landingShake_comment": "Camera shake on a hard landing, in units at full fall speed (only your own camera; needs flight.landingDustMinSpeed above 0). 0 = off (old: 0)."
   },
 
   "jetpack": {
@@ -91,11 +119,11 @@
     "minFuelToStart": 3,
     "minFuelToStart_comment": "The boots won't start with less fuel than this (stops sputtering on an empty tank).",
     "thrustAcceleration": 3,
-    "thrustAcceleration_comment": "How quickly the boots speed the player up toward the speed the stick asks for (e.g. into a climb).",
+    "thrustAcceleration_comment": "How quickly the boots speed the player up toward the speed the stick asks for (e.g. into a climb). pushMode target only.",
     "slowDownAcceleration": 2,
     "slowDownAcceleration_comment": "How quickly a climb eases off when the stick rolls toward a hover or descent. Lower = softer.",
     "maxRiseSpeed": 2.8,
-    "maxRiseSpeed_comment": "Climbing speed with the stick between 11 and 1 o'clock.",
+    "maxRiseSpeed_comment": "Climbing speed with the stick between 11 and 1 o'clock (pushMode target). With pushMode force it only shapes how the climb eases into a hover as the stick rolls toward 3 / 9 o'clock; the top climb speed then comes from thrustForce and riseDrag.",
     "clock_comment": "Angles below are measured from straight up: 30 = 1 o'clock (or 11), 60 = 2 (or 10), 90 = 3 (or 9), 120 = 4 (or 8), 150 = 5 (or 7).",
     "startHalfAngleDeg": 30,
     "startHalfAngleDeg_comment": "Zone that STARTS the boots: 30 = between 11 and 1 o'clock. Inside this zone they always give a full climb.",
@@ -124,7 +152,17 @@
     "thrustFadeSeconds_comment": "After letting go, the push fades out over this long instead of cutting off (no fuel is used while fading).",
     "sideAcceleration": 6,
     "sideDeceleration": 2.5,
-    "sideAcceleration_comment": "While the boots fire: how quickly sideways speed builds up toward the stick (sideAcceleration) and dies away when you ease off or turn (sideDeceleration). Lower = gliding, smoother turns. Without the boots, player.airControl applies."
+    "sideAcceleration_comment": "While the boots fire: how quickly sideways speed builds up toward the stick (sideAcceleration) and dies away when you ease off or turn (sideDeceleration). Lower = gliding, smoother turns. Without the boots, player.airControl applies.",
+    "maxSideSpeed": 3.9,
+    "maxSideSpeed_comment": "Top sideways speed while the boots fire (units/s). 0 = same as player.airSpeed (old: 0). Higher = faster flying across the map.",
+    "pushMode": "force",
+    "pushMode_comment": "How the boots push. target = they chase a climb speed and hold it (old: target): reaches maxRiseSpeed quickly, then climbs dead flat. force = a push against gravity: the climb keeps building smoothly, limited by air drag instead of a hard cap (thrustForce, riseDrag). Hover and descent work the same in both.",
+    "thrustForce": 5.0,
+    "thrustForce_comment": "force mode: the boots' upward push (units/s per second). It must beat player.gravity to climb: thrustForce - gravity is the climb's starting acceleration (5.0 - 3.5 = 1.5). Higher = punchier take-off.",
+    "riseDrag": 0.14,
+    "riseDrag_comment": "force mode: air drag on vertical speed while the boots fire. Top climb speed = square root of ((thrustForce - gravity) / riseDrag): 1.5 / 0.14 gives about 3.3 units/s, reached gradually over about 3 s. Lower = faster top climb.",
+    "pushResponseSeconds": 0.4,
+    "pushResponseSeconds_comment": "force mode: how softly hover and controlled descent settle on their speed (seconds). Higher = floatier, lower = tighter."
   },
 
   "flight": {
@@ -150,148 +188,21 @@
     "smokeEndSize": 0.35,
     "smokeEndSize_comment": "Puffs grow from smokeStartSize to smokeEndSize while they fade.",
     "smokeOpacity": 0.6,
-    "smokeOpacity_comment": "0 = invisible, 1 = solid."
-  },
-
-  "throwables": {
-    "_comment": "Grenades and smoke grenades. They leave the hand at throwSpeed in the aim direction, then gravity bends the path into an arc.",
-    "throwSpeed": 13,
-    "throwSpeed_comment": "Throw speed. Higher = flatter, longer throws.",
-    "gravity": 14,
-    "gravity_comment": "Downward pull on thrown grenades (units/s per second). Lower = straighter path toward where you aim.",
-    "inheritPlayerVelocity": 0.3,
-    "inheritPlayerVelocity_comment": "Share of the thrower's own movement added to the throw (0 = none, 1 = all).",
-    "bounciness": 0.3,
-    "bounciness_comment": "Speed kept after bouncing off the ground (0 = stops dead, 1 = perfect bounce).",
-    "fragFuseSeconds": 1.5,
-    "fragFuseSeconds_comment": "Time from throw to explosion (smoke grenades pop after the same time).",
-    "fragRadius": 2.2,
-    "fragDamage": 250,
-    "fragDamage_comment": "Damage at the centre of the blast; it falls off toward the edge of fragRadius. Throwers take half damage from their own grenade.",
-    "smokeRadius": 2.8,
-    "smokeDurationSeconds": 7,
-    "startFrags": 2,
-    "startSmokes": 1,
-    "startFrags_comment": "Grenades each player starts with (they come back on respawn)."
-  },
-
-  "melee": {
-    "_comment": "The melee button: the player gets a short speed boost and swings the gun from 12 o'clock down to 3 o'clock, hitting at head height toward the side they face.",
-    "damage": 100,
-    "range": 0.85,
-    "range_comment": "Reach in front of the player's head.",
-    "cooldownSeconds": 0.55,
-    "knockback": 6,
-    "knockback_comment": "How hard a hit shoves the enemy back.",
-    "autoMeleeWhenClose": false,
-    "autoMeleeWhenClose_comment": "true = firing while right next to an enemy strikes with the gun instead of shooting. false = only the melee button strikes.",
-    "boostSeconds": 1,
-    "boostMultiplier": 1.35,
-    "boost_comment": "Pressing melee gives a short burst of speed: walking and flying sideways go boostMultiplier times faster (1.35 = 35% faster) for boostSeconds. 1 = no boost."
-  },
-
-  "rocket": {
-    "_comment": "Rocket launcher projectile (damage is in weapons.rpg).",
-    "speed": 15,
-    "blastRadius": 2
-  },
-
-  "pickups": {
-    "_comment": "Things lying on the map.",
-    "medkitDropEverySeconds": 120,
-    "medkitDropJitterSeconds": 20,
-    "medkitDrop_comment": "A health pack drops at a random spot every medkitDropEverySeconds, give or take medkitDropJitterSeconds (120 +/- 20 = every 100-140 s). Never more than one on the map.",
-    "medkitHeal": 60,
-    "respawnSeconds": 20,
-    "respawnSeconds_comment": "After a weapon spot's gun is taken, used to refill or expires, a new random gun (SMG, shotgun or AK) appears there this many seconds later.",
-    "weaponLifetimeSeconds": 45,
-    "weaponLifetimeSeconds_comment": "A gun lying on the map that nobody takes disappears after this long (including a gun a player swapped away).",
-    "groundItemScale": 0.5,
-    "groundItemScale_comment": "Fixed size of every gun and health pack lying on the map (0.5 = the AK's size when this was set). Not affected by player.size or the weapons' size."
-  },
-
-  "airdrop": {
-    "_comment": "Airdrops: a crate floats down under a parachute at a random spot with an airdrop-only weapon inside. Pick it up with the PICK button like any gun.",
-    "enabled": true,
-    "everySeconds": 120,
-    "jitterSeconds": 15,
-    "every_comment": "An airdrop comes every everySeconds, give or take jitterSeconds (120 +/- 15 = every 105-135 s).",
-    "warningSeconds": 6,
-    "warningSeconds_comment": "'AIRDROP ARRIVING...' shows on everyone's screen this many seconds before the crate appears.",
-    "fallSeconds": 7,
-    "dropHeight": 9,
-    "fall_comment": "The crate starts dropHeight units above where it lands and takes fallSeconds to come down, swaying under the parachute (swayDeg each way). The parachute folds away when it lands.",
-    "swayDeg": 9,
-    "crateSize": 0.45,
-    "crateSize_comment": "Width of the crate on the ground, in units.",
-    "lifetimeSeconds": 60,
-    "lifetimeSeconds_comment": "A crate nobody opens disappears after this long.",
-    "weapons": "awm,rpg7",
-    "weapons_comment": "What a crate can hold, picked at random (comma separated weapon names, see the weapons group). These weapons never lie on the ground; only those the map allows (loadout.mapWeapons) are used."
-  },
-
-  "feedback": {
-    "_comment": "Phone vibration.",
-    "vibrateWhenHit": false,
-    "vibrateWhenHit_comment": "true = the phone vibrates when you're hit (if the player also has Vibration on in Settings)."
-  },
-
-  "loadout": {
-    "_comment": "What players carry: a pistol plus up to two main guns (one in the hands, one on the shoulder). The weapon button switches hand -> shoulder -> pistol. PICK takes a gun from the ground (a pistol replaces the pistol; a main gun fills an empty slot, otherwise replaces the gun in hand). Desert Eagle, M1911, Revolver and Uzi can be carried dual, any two together (two of the same, or mixed like Desert Eagle + Uzi): hold one, stand by another and tap DUAL.",
-    "startPistol": "m1911",
-    "startMain": "ak47",
-    "start_comment": "What everyone spawns with (weapon names from the weapons group). startPistol must be deagle, m1911 or revolver; startMain \"\" = pistol only.",
-    "dualFireIntervalShare": 0.6,
-    "dualFireIntervalShare_comment": "Dual guns fire in turn, each with its own damage, magazine and spare ammo. Each gun fires at its own fireInterval x 2 x this, so a pair of the same gun fires every fireInterval x this (0.6 = 40% faster than one); in a mixed pair the faster gun keeps its pace. Reload refills both, taking as long as the slower one.",
-    "mapWeapons": [
-      { "map": "map01", "weapons": "deagle,m1911,revolver,uzi,mp5,ump45,ak47,m416,scarl,spas12,dbshotgun,awm,rpg7,laser,cutter" }
-    ],
-    "mapWeapons_comment": "Weapons available on each map (map = the map's id, Guard Post is map01; weapons = comma separated names). Only these appear on the ground and in airdrops on that map. A map without an entry gets every weapon."
-  },
-
-  "laser": {
-    "_comment": "Laser Gun: a continuous beam while firing. Its weapons.laser entry: magSize = battery (100 = full), each beam tick (fireInterval) uses 1; reloadSeconds = recharge time when empty; range = beam length.",
-    "damagePerSecond": 70,
-    "damagePerSecond_comment": "Damage per second to a player standing in the beam (applied every fireInterval).",
-    "beamWidth": 0.05,
-    "beamWidth_comment": "Thickness of the beam's bright core, in units (the glow is wider)."
-  },
-
-  "cutter": {
-    "_comment": "Cutter Gun: fires a spinning blade that cuts players it touches (weapons.cutter.damage), bounces off them and off walls, and explodes after fuseSeconds sn't jerk the flight. Higher = smoother but slower to respond.",
-    "thrustRampSeconds": 0.18,
-    "thrustRampSeconds_comment": "The boots build up to full push over this long after starting.",
-    "thrustFadeSeconds": 0.2,
-    "thrustFadeSeconds_comment": "After letting go, the push fades out over this long instead of cutting off (no fuel is used while fading).",
-    "sideAcceleration": 16,
-    "sideDeceleration": 9,
-    "sideAcceleration_comment": "While the boots fire: how quickly sideways speed builds up toward the stick (sideAcceleration) and dies away when you ease off or turn (sideDeceleration). Lower = gliding, smoother turns. Without the boots, player.airControl applies."
-  },
-
-  "flight": {
-    "_comment": "How the commando looks while in the air. Looks only - doesn't change movement.",
-    "maxBodyTiltDeg": 35,
-    "maxBodyTiltDeg_comment": "Lean toward the direction of travel when flying sideways (full lean at airSpeed). No lean while going down (sinking or falling). 30 = head at 1 o'clock (or 11 when flying left), 60 = 2 o'clock (or 10), 0 = no lean.",
-    "tiltSpeed": 7,
-    "tiltSpeed_comment": "How quickly the body leans and straightens up again. Higher = quicker.",
-    "legCycleSpeed": 9,
-    "legCycleSpeed_comment": "Speed of the slow 'walking' leg motion in the air that makes the commando look like he's balancing.",
-    "legSwingDeg": 24,
-    "legSwingDeg_comment": "How far the legs swing in that motion (degrees).",
-    "bootFxScale": 1.0,
-    "bootFxFps": 24,
-    "bootFx_comment": "The rocket-boot fire (climbing / hovering) and smoke (descending, never on the ground) animations: bootFxScale = their size (1 = as drawn), bootFxFps = animation speed in frames per second.",
-    "smokeTrail": true,
-    "smokeTrail_comment": "true = rocket boots leave a smoke trail, false = flames only.",
-    "smokePuffsPerSecond": 26,
-    "smokePuffsPerSecond_comment": "Puffs per second from each boot. Lower if older phones slow down with many players flying.",
-    "smokeLifetime": 0.8,
-    "smokeLifetime_comment": "How long each puff stays before fading away.",
-    "smokeStartSize": 0.14,
-    "smokeEndSize": 0.55,
-    "smokeEndSize_comment": "Puffs grow from smokeStartSize to smokeEndSize while they fade.",
-    "smokeOpacity": 0.45,
-    "smokeOpacity_comment": "0 = invisible, 1 = solid."
+    "smokeOpacity_comment": "0 = invisible, 1 = solid.",
+    "feedback_comment": "More flight feedback. Old look: tiltWhileFalling false, smokeWhileClimbing false, smokeDrift 1, flameMinScale 0.75, flameMaxScale 1, landingSquash 0, landingDustMinSpeed 0.",
+    "tiltWhileFalling": true,
+    "tiltWhileFalling_comment": "true = the body also leans into its sideways movement while sinking or falling (the lean always follows the actual sideways speed). false = upright whenever going down (old).",
+    "smokeWhileClimbing": true,
+    "smokeWhileClimbing_comment": "true = the full smoke trail (smokePuffsPerSecond) whenever the boots fire, climbing included. false = the trail thins out when the boots work less (old).",
+    "smokeDrift": 0.3,
+    "smokeDrift_comment": "How fast puffs drift away after leaving the boot (1 = old). Lower = thin trails that trace the flight path in curves; 0 = puffs stay exactly where they were let out.",
+    "flameMinScale": 0.6,
+    "flameMaxScale": 1.25,
+    "flame_comment": "Flame size at the lowest and at full thrust, times bootFxScale (old: 0.75 and 1). A bigger gap = the flame shows how hard the boots work.",
+    "landingSquash": 0.18,
+    "landingSquash_comment": "On a hard landing the body squashes this much for a moment, then springs back (0.18 = 18% shorter; 0 = off, old). Harder landings squash more.",
+    "landingDustMinSpeed": 2.5,
+    "landingDustMinSpeed_comment": "Landings at least this fast (units/s down) puff dust at the feet, squash the body (landingSquash) and shake your camera (camera.landingShake). 0 = never (old). Lower = more landings count as hard."
   },
 
   "throwables": {
@@ -434,6 +345,61 @@
     "debugPanel_comment": "Shows the tester Network test panel in Settings (ping to each Relay region and the region in use). Turn off for release.",
     "servers": [],
     "servers_comment": "Phase 2: our own dedicated servers, one line each, e.g. { \"id\": \"blr1\", \"name\": \"Bangalore\", \"region\": \"south-india\", \"address\": \"203.0.113.10:7777\", \"enabled\": true }. Not used yet."
+  },
+
+  "voice": {
+    "_comment": "Voice chat through Unity Vivox (turn Vivox on in the Unity Dashboard). Works in online rooms, and in Wi-Fi games when the phone is signed in online. Channels: everyone in the game, plus one per team in Teams matches.",
+    "enabled": true,
+    "enabled_comment": "false = voice chat is switched off for everyone: the mic and speaker buttons hide and Settings says it's off.",
+    "defaultOn": true,
+    "defaultOn_comment": "Settings > Voice chat for players who never changed it.",
+    "defaultPushToTalk": false,
+    "defaultPushToTalk_comment": "false = open mic (talk any time); true = players hold a HOLD button to talk. Each player can change it in Settings.",
+    "defaultVolume": 80,
+    "defaultVolume_comment": "Settings > Voice volume to start with (0-100). This value is Vivox's normal loudness; lower is quieter, 100 is maxBoost louder.",
+    "maxBoost": 20,
+    "maxBoost_comment": "How much louder than normal 100% voice volume is, in Vivox volume steps (0-50).",
+    "micDefault": "team",
+    "micDefault_comment": "Who hears a player at first: mute, team or all. team acts as all in Free-for-all. Players' own picks are kept between games.",
+    "speakerDefault": "all",
+    "speakerDefault_comment": "Who a player hears at first: mute, team or all.",
+    "inLobby": true,
+    "inLobby_comment": "true = players can also talk in the room lobby before the match, with mic and speaker buttons there too. false = voice only during the match.",
+    "retrySeconds": 20,
+    "retrySeconds_comment": "After voice chat fails to connect, wait this long before trying again (5-300).",
+    "joinTimeoutSeconds": 15,
+    "joinTimeoutSeconds_comment": "How long to wait for Vivox (signing in, joining a channel) before giving up for now (5-60).",
+    "talkingHoldSeconds": 0.35,
+    "talkingHoldSeconds_comment": "The green talking mark stays on this long after someone stops talking (0-2), so it doesn't flicker.",
+    "askBluetoothOnAndroid": false,
+    "askBluetoothOnAndroid_comment": "Android 12+: also ask for 'Nearby devices' so Bluetooth headsets can be used for voice. false = one microphone prompt only."
+  },
+
+  "audio": {
+    "_comment": "Sound effects and menu music. Sounds are files in Assets/_Game/Resources/Audio (replace one by dropping in a file with the same name). Players set Music and Sound effects in Settings.",
+    "musicVolume": 60,
+    "sfxVolume": 80,
+    "volumes_comment": "Settings > Music and Sound effects to start with (0-100), for players who never moved them.",
+    "musicLevel": 0.7,
+    "musicLevel_comment": "How loud the music file plays at 100% (0-1), to balance it against the effects.",
+    "musicWithVoice": 0.2,
+    "musicWithVoice_comment": "While voice chat is live (room lobby), the music drops to this share of its level (0.2 = 20%).",
+    "musicFadeSeconds": 1.2,
+    "musicFadeSeconds_comment": "Music fades out when a match loads and back in on the menus over this many seconds.",
+    "hearDistance": 22,
+    "hearDistance_comment": "Sounds in the match fade out this far from the camera, in units (the map is about 39 units wide). Sounds are panned left/right by where they are.",
+    "pitchVariation": 0.05,
+    "pitchVariation_comment": "Each sound plays up to this much higher or lower (0.05 = 5%), so repeated shots don't sound identical. 0 = off.",
+    "maxVoices": 24,
+    "maxVoices_comment": "Most sounds playing at once (4-64); the oldest one stops for a new one.",
+    "weapons": 0.9,
+    "explosions": 1.0,
+    "boots": 0.45,
+    "player": 0.8,
+    "pickups": 0.8,
+    "match": 0.6,
+    "ui": 0.4,
+    "groups_comment": "Volume of each group of sounds (0-2): weapons (shots, reloads, hits, melee, throws), explosions (grenades, rockets, smoke), boots (rocket boots), player (hurt, death, respawn), pickups (health, airdrop landing), match (start, end, kill, airdrop alert), ui (menu taps)."
   },
 
   "weapons": {
