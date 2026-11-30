@@ -9,7 +9,7 @@
     "maxHealth": 100,
     "walkSpeed": 1.6,
     "walkSpeed_comment": "Walking speed on the ground.",
-    "airSpeed": 2.8,
+    "airSpeed": 2.5,
     "airSpeed_comment": "Top sideways speed while flying or falling.",
     "airControl": 6,
     "airControl_comment": "How quickly the sideways speed can change while in the air without the boots (units/s per second): steering, and also slowing down when airDrag is -1. Higher = snappier steering. While the boots fire, jetpack.sideAcceleration / sideDeceleration apply.",
