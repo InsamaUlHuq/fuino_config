@@ -1,7 +1,7 @@
 {
   "_comment": "Tiny Commandos: Militia Warfare - game tuning. Change the numbers, keep the key names. Keys ending in _comment are notes for people; the game ignores them. Distances are in units (a commando is about 1.3 units tall at player.size 1, 0.65 at 0.5), times in seconds, speeds in units per second. Values outside safe limits are clamped by the game. In a match, every player uses the HOST's values.",
-  "version": 7,
-  "_trial_comment": "v3 - movement retuned toward the Inspiration Game (measured frame by frame). v2 trial (kept): player.airSpeed 3.0 -> 3.5; player.airControl 30 -> 6; player.gravity 6 -> 3.5; player.maxFallSpeed 6 -> 4.5; controls.moveSensitivity 0.5 -> 1.2; jetpack.thrustAcceleration 8 -> 3; jetpack.slowDownAcceleration 3 -> 2; jetpack.maxRiseSpeed 1.5 -> 2.8; jetpack.thrustRampSeconds 0.18 -> 0.25; jetpack.thrustFadeSeconds 0.2 -> 0.35; jetpack.sideAcceleration 16 -> 6; jetpack.sideDeceleration 9 -> 2.5; flight.maxBodyTiltDeg 35 -> 50; flight.bootFxScale 1.0 -> 1.3; flight.smokePuffsPerSecond 26 -> 34; flight.smokeLifetime 0.8 -> 1.3; flight.smokeStartSize 0.14 -> 0.1; flight.smokeEndSize 0.55 -> 0.35; flight.smokeOpacity 0.45 -> 0.6. v3: camera.normalViewHeight 3.5 -> 8.9 (values under 4 always played as 4; 8.9 shows about 30 body heights across like the Inspiration Game), plus the new momentum, jetpack force, camera and flight-feedback keys (each says its old value). Revert any line if it feels wrong. v4: cutter.speed 8 -> 4, cutter.killOnTouch true; player.playerCollision true (players block each other), teammatesCollide true, standOnPlayers true. v5: sounds from the SFX pack (3 variants per gun, auto-fire loops), controls.autoScopeDefault true. v6: faster take-off and a solid smoke streak, from a second side-by-side recording: jetpack.thrustForce 5.0 -> 6.5; jetpack.riseDrag 0.14 -> 0.28; jetpack.thrustRampSeconds 0.25 -> 0.1; flight.smokePuffsPerSecond 34 -> 70; flight.smokeLifetime 1.3 -> 0.6; flight.smokeStartSize 0.1 -> 0.12; flight.smokeEndSize 0.35 -> 0.2; flight.smokeOpacity 0.6 -> 0.9; flight.smokeDrift 0.3 -> 0.1 (jetpack top climb speed stays about 3.3 units/s: sqrt((6.5 - 3.5) / 0.28)). v7: from an Inspiration Game clip of walking, crouching, held take-offs and hovering: player.walkSpeed 3.0 -> 1.6; player.walkAcceleration 20 -> 3; player.walkDeceleration 25 -> 8; player.turnAroundAcceleration 10 -> 6; player.crouchWalkSpeed 1.5 -> 0.4; jetpack.thrustForce 6.5 -> 7.0; jetpack.riseDrag 0.28 -> 0.56; jetpack.hoverAngleDeg 90 -> 75; jetpack.descentSpeed 1.5 -> 2.0 (walking about 2.4 body heights/s reached in about 0.6 s; crouch-walk about 0.45; top climb now about 2.5 units/s = sqrt((7.0 - 3.5) / 0.56); stick at 3/9 o'clock now sinks slowly instead of holding height). Revert walkSpeed first if ground movement feels too slow.",
+  "version": 8,
+  "_trial_comment": "v3 - movement retuned toward the Inspiration Game (measured frame by frame). v2 trial (kept): player.airSpeed 3.0 -> 3.5; player.airControl 30 -> 6; player.gravity 6 -> 3.5; player.maxFallSpeed 6 -> 4.5; controls.moveSensitivity 0.5 -> 1.2; jetpack.thrustAcceleration 8 -> 3; jetpack.slowDownAcceleration 3 -> 2; jetpack.maxRiseSpeed 1.5 -> 2.8; jetpack.thrustRampSeconds 0.18 -> 0.25; jetpack.thrustFadeSeconds 0.2 -> 0.35; jetpack.sideAcceleration 16 -> 6; jetpack.sideDeceleration 9 -> 2.5; flight.maxBodyTiltDeg 35 -> 50; flight.bootFxScale 1.0 -> 1.3; flight.smokePuffsPerSecond 26 -> 34; flight.smokeLifetime 0.8 -> 1.3; flight.smokeStartSize 0.14 -> 0.1; flight.smokeEndSize 0.55 -> 0.35; flight.smokeOpacity 0.45 -> 0.6. v3: camera.normalViewHeight 3.5 -> 8.9 (values under 4 always played as 4; 8.9 shows about 30 body heights across like the Inspiration Game), plus the new momentum, jetpack force, camera and flight-feedback keys (each says its old value). Revert any line if it feels wrong. v4: cutter.speed 8 -> 4, cutter.killOnTouch true; player.playerCollision true (players block each other), teammatesCollide true, standOnPlayers true. v5: sounds from the SFX pack (3 variants per gun, auto-fire loops), controls.autoScopeDefault true. v6: faster take-off and a solid smoke streak, from a second side-by-side recording: jetpack.thrustForce 5.0 -> 6.5; jetpack.riseDrag 0.14 -> 0.28; jetpack.thrustRampSeconds 0.25 -> 0.1; flight.smokePuffsPerSecond 34 -> 70; flight.smokeLifetime 1.3 -> 0.6; flight.smokeStartSize 0.1 -> 0.12; flight.smokeEndSize 0.35 -> 0.2; flight.smokeOpacity 0.6 -> 0.9; flight.smokeDrift 0.3 -> 0.1 (jetpack top climb speed stays about 3.3 units/s: sqrt((6.5 - 3.5) / 0.28)). v7: from an Inspiration Game clip of walking, crouching, held take-offs and hovering: player.walkSpeed 3.0 -> 1.6; player.walkAcceleration 20 -> 3; player.walkDeceleration 25 -> 8; player.turnAroundAcceleration 10 -> 6; player.crouchWalkSpeed 1.5 -> 0.4; jetpack.thrustForce 6.5 -> 7.0; jetpack.riseDrag 0.28 -> 0.56; jetpack.hoverAngleDeg 90 -> 75; jetpack.descentSpeed 1.5 -> 2.0 (walking about 2.4 body heights/s reached in about 0.6 s; crouch-walk about 0.45; top climb now about 2.5 units/s = sqrt((7.0 - 3.5) / 0.56); stick at 3/9 o'clock now sinks slowly instead of holding height). Revert walkSpeed first if ground movement feels too slow. v8: ground take-off kick (jetpack.launchImpulse 2.7, launchSeconds 0.05, launchPushDelay 0.45, launchCooldown 0.35, launchFuelCost 4), foreground decorations fade to 40% with a player behind them (world.foregroundFadeAlpha 0.4), smoke ribbon (flight.smokeStyle ribbon, smokeColor #F4F4F0), eased sideways speed (jetpack.sideEasing 1). Each new key says its old value; set it back to turn the change off.",
   "version_comment": "Bump this when you change the file, so it's easy to tell versions apart.",
 
   "player": {
@@ -53,7 +53,11 @@
     "fallDepthHeights": 1,
     "fallDepthHeights_comment": "How far below the bottom of the map a player can fall before dying ('Killed by fall damage'): 1 = one map height. The camera follows the fall down to here.",
     "sideWidths": 0.5,
-    "sideWidths_comment": "Open space to fly in on each side of the map: 0.5 = half the map width on the left and half on the right. The camera follows players out there; the walls stop them at its edge."
+    "sideWidths_comment": "Open space to fly in on each side of the map: 0.5 = half the map width on the left and half on the right. The camera follows players out there; the walls stop them at its edge.",
+    "foregroundFadeAlpha": 0.4,
+    "foregroundFadeAlpha_comment": "Foreground decorations drawn over the players (big bushes, trees, rocks) fade to this opacity while any player is behind them, so nobody vanishes (0-1). Only the decoration the player is actually behind fades, not the whole area. 0.4 = mostly see-through; lower = clearer view of the player; 1 = never fade (old: 1).",
+    "foregroundFadeSeconds": 0.15,
+    "foregroundFadeSeconds_comment": "How long a decoration takes to fade out and back in (seconds, 0-2). 0 = instant; higher = softer."
   },
 
   "controls": {
@@ -170,7 +174,20 @@
     "riseDrag": 0.56,
     "riseDrag_comment": "force mode: air drag on vertical speed while the boots fire. Top climb speed = square root of ((thrustForce - gravity) / riseDrag): 1.5 / 0.14 gives about 3.3 units/s, reached gradually over about 3 s. Lower = faster top climb.",
     "pushResponseSeconds": 0.4,
-    "pushResponseSeconds_comment": "force mode: how softly hover and controlled descent settle on their speed (seconds). Higher = floatier, lower = tighter."
+    "pushResponseSeconds_comment": "force mode: how softly hover and controlled descent settle on their speed (seconds). Higher = floatier, lower = tighter.",
+    "launch_comment": "Ground take-off kick, as in the Inspiration Game: starting the boots while standing jumps the commando up at once, the boots then give no push for a moment (the kick slows under gravity and riseDrag), then ramp up as usual (thrustRampSeconds) and the climb levels off at the top climb speed. Starting the boots in mid-air never kicks or pauses. Old: launchImpulse 0 (off).",
+    "launchImpulse": 2.7,
+    "launchImpulse_comment": "Upward speed the kick adds (units/s, 0-20): upward speed becomes (current upward speed, at least 0) + this. 2.7 = measured. Higher = higher hop; 0 = no kick (old).",
+    "launchSeconds": 0.05,
+    "launchSeconds_comment": "The kick is spread over this long (seconds, 0-0.5). 0 = instant; higher = a softer shove.",
+    "launchPushDelay": 0.45,
+    "launchPushDelay_comment": "After the kick the boots give no push for this long (seconds, 0-2), then ramp up over thrustRampSeconds. Fuel still drains; letting go of the stick still switches the boots off. 0.45 slows the kick to about 0.3-0.5 units/s before the climb builds. Higher = longer hang after the hop (old: 0).",
+    "launchCooldown": 0.35,
+    "launchCooldown_comment": "At most one kick per this many seconds (0-5), so tapping the stick on the ground can't bounce you up.",
+    "launchFuelCost": 4,
+    "launchFuelCost_comment": "Fuel the kick uses (0-200, out of fuelMax). No kick when there's less fuel than this (the boots still start). Old: 0.",
+    "sideEasing": 1.0,
+    "sideEasing_comment": "How sideways speed changes in the air, with and without the boots (0-1). 0 = a steady rate (straight-line ramps with sharp corners, old). 1 = pushes hardest at first, then eases into the target speed, taking about as long overall (rates from sideAcceleration, sideDeceleration, airControl, airDrag, turnAroundAcceleration). In between blends the two. Walking isn't affected."
   },
 
   "flight": {
@@ -210,7 +227,11 @@
     "landingSquash": 0.18,
     "landingSquash_comment": "On a hard landing the body squashes this much for a moment, then springs back (0.18 = 18% shorter; 0 = off, old). Harder landings squash more.",
     "landingDustMinSpeed": 2.5,
-    "landingDustMinSpeed_comment": "Landings at least this fast (units/s down) puff dust at the feet, squash the body (landingSquash) and shake your camera (camera.landingShake). 0 = never (old). Lower = more landings count as hard."
+    "landingDustMinSpeed_comment": "Landings at least this fast (units/s down) puff dust at the feet, squash the body (landingSquash) and shake your camera (camera.landingShake). 0 = never (old). Lower = more landings count as hard.",
+    "smokeStyle": "ribbon",
+    "smokeStyle_comment": "puffs = the smoke trail made of puffs (old; uses smokePuffsPerSecond, smokeEndSize, smokeDrift). ribbon = one solid streak per boot that traces the flight path exactly: smokeStartSize wide at the boot, tapering to nothing over smokeLifetime, at smokeOpacity. For the Inspiration Game's look (a bright streak 2-3 body heights long) keep smokeLifetime about 0.6 and smokeOpacity about 0.9.",
+    "smokeColor": "#F4F4F0",
+    "smokeColor_comment": "Smoke colour as a hex code (#F4F4F0 = near-white). It fades to a darker shade of the same colour. Empty (\"\") = the old light grey fading to darker grey."
   },
 
   "throwables": {
