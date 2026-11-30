@@ -438,7 +438,7 @@
     "laserSoundGap_comment": "The Laser Gun fires a tick every 0.1 s; its zap sound plays at most this often (seconds, 0.02-2) so the ticks don't pile up.",
     "weapons": 0.9,
     "explosions": 1.0,
-    "boots": 0.225,
+    "boots": 0.10,
     "player": 0.8,
     "pickups": 0.8,
     "match": 0.6,
