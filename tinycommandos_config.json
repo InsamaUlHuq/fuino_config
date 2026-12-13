@@ -15,7 +15,7 @@
     "airControl_comment": "How quickly the sideways speed can change while in the air without the boots (units/s per second): steering, and also slowing down when airDrag is -1. Higher = snappier steering. While the boots fire, jetpack.sideAcceleration / sideDeceleration apply.",
     "gravity": 3.5,
     "gravity_comment": "Downward pull when the rocket boots are off (units/s per second). Earth-like is 9.8; the old value was 29.4. Lower = floatier.",
-    "maxFallSpeed": 2.5,
+    "maxFallSpeed": 1.8,
     "maxFallSpeed_comment": "Players never fall faster than this. See fallDragStrength for easing into it instead of hitting it.",
     "spawnProtectionSeconds": 2,
     "spawnProtectionSeconds_comment": "After respawning, a player can't be hurt for this long (they blink).",
