@@ -178,7 +178,7 @@
     "pushResponseSeconds": 0.4,
     "pushResponseSeconds_comment": "force mode: how softly hover and controlled descent settle on their speed (seconds). Higher = floatier, lower = tighter.",
     "launch_comment": "Ground take-off kick, as in the Inspiration Game: starting the boots while standing jumps the commando up at once, the boots then give no push for a moment (the kick slows under gravity and riseDrag), then ramp up as usual (thrustRampSeconds) and the climb levels off at the top climb speed. Starting the boots in mid-air never kicks or pauses. Old: launchImpulse 0 (off).",
-    "launchImpulse": 1.4,
+    "launchImpulse": 2.0,
     "launchImpulse_comment": "Upward speed the kick adds (units/s, 0-20): upward speed becomes (current upward speed, at least 0) + this. 2.7 = measured. Higher = higher hop; 0 = no kick (old).",
     "launchSeconds": 0.05,
     "launchSeconds_comment": "The kick is spread over this long (seconds, 0-0.5). 0 = instant; higher = a softer shove.",
