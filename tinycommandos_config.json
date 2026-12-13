@@ -85,6 +85,8 @@
     "moveDeadZone_comment": "How far the move stick must be pushed sideways (0 = centre, 1 = edge) before the commando moves.",
     "moveSlowestShare": 0.55,
     "moveSlowestShare_comment": "Speed just past the dead zone, as a share of full speed. 1 = always full speed; lower = finer control with small pushes.",
+    "statsLeftPadding": 28,
+    "statsLeftPadding_comment": "Match screen: gap from the left edge of the screen (inside the safe area) to the player stats (health and fuel), in UI units (the screen is 844 wide), 0-120. Raise it if the panel sits in a rounded corner on some phones (old: 10).",
     "crouchStickAngleDeg": 55,
     "crouchStickAngleDeg_comment": "Crouch when the move stick points within this many degrees of straight down (6 o'clock). Straight down kneels; down and to a side walks crouched.",
     "autoScopeDefault": true,
@@ -578,6 +580,8 @@
     "meleeSwingSound_comment": "true = the melee_swing whoosh plays every time a player punches; false = silent swing (old: true).",
     "meleeHitSound": true,
     "meleeHitSound_comment": "true = the melee_hit sound plays when a punch lands on a player; false = silent hit (old: true).",
+    "jetpackStartSound": false,
+    "jetpackStartSound_comment": "true = the boots start with the jetpack_start ignition burst; false = they go straight to the even jetpack_loop, which fades in (old: true).",
     "reloadSound": "reload_shotgun",
     "reloadSound_comment": "One reload sound for every gun: a file name from Audio/Sfx without .wav (reload_shotgun = the SPAS-12's, reload_rifle, reload_pistol, reload_energy). \"\" = each gun uses its own family's sound (old: \"\"). Empty-gun clicks are already one sound for every gun (dry_fire)."
   },
