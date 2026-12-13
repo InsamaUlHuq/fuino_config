@@ -145,7 +145,7 @@
     "flyHalfAngleDeg_comment": "Full control zone once flying: 120 = from 8 round to 4 o'clock (slowest descent at its edge). Beyond it the push fades out up to fadeEndAngleDeg.",
     "hoverAngleDeg": 75,
     "hoverAngleDeg_comment": "Stick angle where the boots just hold height (hover): 90 = 3 / 9 o'clock. Between the start zone and here the climb fades smoothly.",
-    "descentSpeed": 1.0,
+    "descentSpeed": 0.4,
     "descentSpeed_comment": "Sinking speed at the edge of the flying zone (8 / 4 o'clock). Slower than a free fall (maxFallSpeed).",
     "fadeEndAngleDeg": 170,
     "fadeEndAngleDeg_comment": "No sudden cut-off past 4 / 8 o'clock (flyHalfAngleDeg): from there the push fades smoothly, so the descent speeds up gradually toward a free fall, and the boots only switch off at this angle (165 = just short of 6 o'clock; 180 = straight down). Set it equal to flyHalfAngleDeg for the old hard cut-off.",
