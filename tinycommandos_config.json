@@ -6,7 +6,7 @@
 
   "player": {
     "_comment": "The commando on foot and while falling.",
-    "maxHealth": 100,
+    "maxHealth": 150,
     "walkSpeed": 1.4,
     "walkSpeed_comment": "Walking speed on the ground.",
     "airSpeed": 2.5,
