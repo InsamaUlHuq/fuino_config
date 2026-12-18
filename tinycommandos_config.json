@@ -678,7 +678,7 @@
     "crates_comment": "Each crate: id (bronze / silver / gold: the pictures Art/Crates/<id>_00..14), name, live (false = shown as COMING SOON), price in TC cash, and tiers. A tier: tier (common, uncommon, rare, epic, legendary or mythic), weight (its share of the draw; tiers with no items are skipped, so the chances shown are the weights of the tiers that have items, as a share of their total), items (ids: coin_N = N TC coins, cash_N = N TC cash, outfit_<character id> = that outfit). Within a tier every item is equally likely.",
     "crates": [
       {
-        "id": "bronze", "name": "Bronze Crate", "live": true, "price": 25,
+        "id": "bronze", "name": "Bronze Crate", "live": true, "price": 1,
         "tiers": [
           { "tier": "common", "weight": 60, "items": ["coin_5", "coin_10", "coin_15", "coin_20", "coin_25"] },
           { "tier": "uncommon", "weight": 30, "items": ["outfit_field_agent", "outfit_jungle_ranger", "outfit_hoodie_hacker", "outfit_the_don"] },
