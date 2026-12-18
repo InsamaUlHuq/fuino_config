@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "2026.12.18-1",
+
+  "app": {
+    "displayName": "Roam My Town - Driving Simulator",
+    "packageName": "com.fuino.roammytown.offroad.racing",
+    "minSupportedVersionCode": 1,
+    "latestVersionCode": 1,
+    "forceUpdateMessage": "A new version of Roam My Town is available. Please update to keep playing.",
+    "storeUrlAndroid": "https://play.google.com/store/apps/details?id=com.fuino.roammytown.offroad.racing",
+    "storeUrlIos": "",
+    "maintenance": {
+      "enabled": false,
+      "message": "Map downloads are paused for maintenance. Bundled maps still work."
+    }
+  },
+
+  "remoteConfig": {
+    "url": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_CONFIG_REPO/main/game-config.json",
+    "fallbackUrls": [
+      "https://cdn.jsdelivr.net/gh/YOUR_GITHUB_USER/YOUR_CONFIG_REPO@main/game-config.json"
+    ],
+    "fetchTimeoutSeconds": 5,
+    "cacheHours": 6,
+    "useBundledCopyOnFailure": true
+  },
+
+  "network": {
+    "userAgent": "RoamMyTown/{appVersion} (com.fuino.roammytown.offroad.racing; contact: YOUR_CONTACT_EMAIL)",
+    "requestTimeoutSeconds": 30,
+    "maxRetries": 3,
+    "retryBackoffSeconds": [2, 5, 30],
+    "pauseOnHttp429Seconds": 30
+  },
+
+  "mapData": {
+    "osm": {
+      "provider": "overpass",
+      "endpoints": [
+        {
+          "name": "private.coffee",
+          "url": "https://overpass.private.coffee/api/interpreter",
+          "enabled": true,
+          "note": "Allows commercial use; a donation is requested for commercial projects."
+        },
+        {
+          "name": "overpass-api.de",
+          "url": "https://overpass-api.de/api/interpreter",
+          "enabled": false,
+          "devOnly": true,
+          "note": "Developer testing only. Its policy asks commercial apps to self-host or pay."
+        }
+      ],
+      "maxConcurrentRequests": 2,
+      "queryTimeoutSeconds": 60,
+      "pmtiles": {
+        "enabled": false,
+        "url": "",
+        "note": "Switch to this (and disable Overpass) once the world map file is on Cloudflare R2."
+      }
+    },
+    "terrain": {
+      "provider": "aws-terrain-tiles",
+      "encoding": "terrarium",
+      "urlTemplate": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "enabled": true
+    },
+    "satellite": {
+      "provider": "eox-s2cloudless-2016",
+      "urlTemplate": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+      "maxZoom": 13,
+      "enabled": true,
+      "useForDistantGroundOnly": true,
+      "proceduralBlendStartMeters": 150,
+      "note": "Only the 2016 layer is CC BY 4.0. Later years are non-commercial: never switch to them."
+    }
+  },
+
+  "search": {
+    "provider": "nominatim",
+    "url": "https://nominatim.openstreetmap.org/search",
+    "autocomplete": false,
+    "searchOnSubmitOnly": true,
+    "minIntervalMs": 1100,
+    "maxResults": 8,
+    "cacheResultsHours": 72
+  },
+
+  "streaming": {
+    "renderTileSizeMeters": 250,
+    "fetchChunkMeters": 500,
+    "initialAreaMeters": 500,
+    "maxSelectableAreaKm": 5,
+    "prefetchLookaheadSeconds": 20,
+    "prefetchRings": 1,
+    "unloadDistanceMeters": 1500,
+    "maxBuildMsPerFrame": 4,
+    "slowNetwork": {
+      "firstChunkMaxSeconds": 12,
+      "chunkMaxSeconds": 20,
+      "consecutiveSlowChunksBeforeWarning": 2,
+      "action": "promptDownloadFirst",
+      "message": "Your network is slow. Download this area first, then play without waiting."
+    }
+  },
+
+  "storage": {
+    "maxSavedAreas": 10,
+    "maxStorageMB": 1024,
+    "warnBelowFreeSpaceMB": 500,
+    "refreshSavedAreaAfterDays": 180
+  },
+
+  "featuredMaps": [
+    {
+      "id": "offroad_spiti",
+      "type": "offroad",
+      "title": "Spiti Valley Trails",
+      "subtitle": "Himachal Pradesh, India",
+      "bundled": true,
+      "center": { "lat": 32.2276, "lon": 78.0710 },
+      "sizeMeters": 2000,
+      "enabled": true
+    },
+    {
+      "id": "rural_kumarakom",
+      "type": "rural",
+      "title": "Kumarakom Backwaters",
+      "subtitle": "Kerala, India",
+      "bundled": true,
+      "center": { "lat": 9.6176, "lon": 76.4301 },
+      "sizeMeters": 2000,
+      "enabled": true
+    },
+    {
+      "id": "urban_chandigarh",
+      "type": "urban",
+      "title": "Chandigarh City Grid",
+      "subtitle": "Chandigarh, India",
+      "bundled": true,
+      "center": { "lat": 30.7398, "lon": 76.7827 },
+      "sizeMeters": 2000,
+      "enabled": true
+    }
+  ],
+
+  "world": {
+    "defaultBuildingLevelHeightMeters": 3.2,
+    "defaultBuildingLevels": { "urban": 4, "rural": 1, "offroad": 1 },
+    "streetLightSpacingMeters": 35,
+    "treeDensityPerHectare": { "forest": 400, "park": 60, "farmland": 4, "residential": 12 },
+    "bushDensityPerHectare": { "scrub": 300, "grassland": 20 },
+    "rockDensityPerHectare": { "bare_rock": 80, "scree": 150, "offroadTrackSide": 10 },
+    "waterLevelOffsetMeters": -0.3,
+    "maxDrawDistanceMeters": { "low": 400, "medium": 700, "high": 1200 }
+  },
+
+  "vehicles": [
+    { "id": "jeep_4x4", "enabled": true, "unlock": "free" },
+    { "id": "hatchback", "enabled": true, "unlock": "free" },
+    { "id": "pickup_truck", "enabled": true, "unlock": "rewardedAd" },
+    { "id": "dune_buggy", "enabled": true, "unlock": "rewardedAd" },
+    { "id": "cargo_truck", "enabled": false, "unlock": "rewardedAd" }
+  ],
+
+  "ads": {
+    "enabled": true,
+    "useTestAds": true,
+    "units": {
+      "android": {
+        "banner": "ca-app-pub-3940256099942544/9214589741",
+        "interstitial": "ca-app-pub-3940256099942544/1033173712",
+        "rewarded": "ca-app-pub-3940256099942544/5224354917"
+      },
+      "ios": {
+        "banner": "ca-app-pub-3940256099942544/2435281174",
+        "interstitial": "ca-app-pub-3940256099942544/4411468910",
+        "rewarded": "ca-app-pub-3940256099942544/1712485313"
+      }
+    },
+    "banner": {
+      "screens": ["mainMenu", "mapSelect", "garage"],
+      "neverDuringDriving": true
+    },
+    "interstitial": {
+      "placements": ["afterSessionEnd", "returnToMenu"],
+      "minSecondsBetween": 180,
+      "skipFirstSessions": 1,
+      "neverDuringDriving": true
+    },
+    "rewarded": {
+      "placements": ["unlockVehicle", "unlockSecondSavedArea"]
+    },
+    "consent": {
+      "useUMP": true,
+      "requestBeforeFirstAd": true
+    }
+  },
+
+  "iap": {
+    "removeAds": { "enabled": true, "productId": "remove_ads" }
+  },
+
+  "featureFlags": {
+    "playYourOwnPlace": true,
+    "satelliteGround": true,
+    "downloadAreaForOffline": true,
+    "useDeviceLocationButton": true
+  },
+
+  "legal": {
+    "privacyPolicyUrl": "https://YOUR_GITHUB_USER.github.io/YOUR_CONFIG_REPO/privacy.html",
+    "termsUrl": "https://YOUR_GITHUB_USER.github.io/YOUR_CONFIG_REPO/terms.html"
+  },
+
+  "attributions": {
+    "showOnMapOverlay": true,
+    "overlayText": "© OpenStreetMap contributors",
+    "items": [
+      {
+        "text": "Map data © OpenStreetMap contributors, available under the Open Database License (ODbL)",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "text": "Terrain: Terrain Tiles via AWS Open Data (Mapzen/Tilezen), includes SRTM and other sources",
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      },
+      {
+        "text": "EOxCloudless 2016 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0",
+        "url": "https://cloudless.eox.at"
+      },
+      {
+        "text": "Search by Nominatim, data © OpenStreetMap contributors",
+        "url": "https://nominatim.org"
+      },
+      {
+        "text": "Overpass API instance by Private.coffee",
+        "url": "https://private.coffee"
+      }
+    ]
+  }
+}
