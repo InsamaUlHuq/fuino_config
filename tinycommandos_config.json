@@ -9,8 +9,8 @@
     "maxHealth": 150,
     "walkSpeed": 1.4,
     "walkSpeed_comment": "Walking speed on the ground.",
-    "airSpeed": 2.5,
-    "airSpeed_comment": "Top sideways speed while flying or falling.",
+    "airSpeed": 2.2,
+    "airSpeed_comment": "Top sideways speed with the boots off (falling, jumping, the take-off hop). With the boots on, jetpack.maxSideSpeed (2.6) is the top, but you fly with the stick tilted up, so about 2.2 at 45 degrees; 2.2 here makes falling sideways match that (was 2.5).",
     "airControl": 6,
     "airControl_comment": "How quickly the sideways speed can change while in the air without the boots (units/s per second): steering, and also slowing down when airDrag is -1. Higher = snappier steering. While the boots fire, jetpack.sideAcceleration / sideDeceleration apply.",
     "gravity": 3.5,
@@ -121,7 +121,11 @@
     "fallLookDown": 0.5,
     "fallLookDown_comment": "Falling fast, the view slides down by up to this many units to show what's below (full at maxFallSpeed, little on slow falls). 0 = off (old: 0; was 1.0, halved so falls don't look faster than the climb).",
     "landingShake": 0.05,
-    "landingShake_comment": "Camera shake on a hard landing, in units at full fall speed (only your own camera; needs flight.landingDustMinSpeed above 0). 0 = off (old: 0)."
+    "landingShake_comment": "Camera shake on a hard landing, in units at full fall speed (only your own camera; needs flight.landingDustMinSpeed above 0). 0 = off (old: 0).",
+    "explosionShake": 0.08,
+    "explosionShake_comment": "Camera shake from an explosion, in units (0 = off; old: 0.25, which was too strong).",
+    "explosionShakeRange": 10,
+    "explosionShakeRange_comment": "Explosions shake less the farther they are from your view, and not at all past this many units (0 = every explosion on the map shakes everyone fully, old)."
   },
 
   "jetpack": {
@@ -216,10 +220,10 @@
     "legCycleSpeed_comment": "Speed of the slow 'walking' leg motion in the air that makes the commando look like he's balancing.",
     "legSwingDeg": 24,
     "legSwingDeg_comment": "How far the legs swing in that motion (degrees).",
-    "legStillShare": 0.15,
-    "legStillShare_comment": "Flying straight up or hovering, the legs swing this share of legSwingDeg, this share as fast (0-1; 1 = old, the same at every speed).",
-    "legFastRate": 1.8,
-    "legFastRate_comment": "At full sideways speed (jetpack.maxSideSpeed) the legs swing legCycleSpeed x this, full legSwingDeg. In between it follows the sideways speed (0-5; old: 1).",
+    "legStillShare": 0.35,
+    "legStillShare_comment": "MINIMUM flying leg motion, going straight up or hovering: the legs swing this share of legSwingDeg, at this share of legCycleSpeed (0-1; 1 = old, the same at every speed). Was 0.15.",
+    "legFastRate": 1.3,
+    "legFastRate_comment": "MAXIMUM flying leg speed, at full sideways speed (jetpack.maxSideSpeed): legCycleSpeed x this, with the full legSwingDeg. In between it follows the sideways speed (0-5; old: 1). Was 1.8.",
     "bootFxScale": 0.8,
     "bootFxFps": 24,
     "bootFx_comment": "The rocket-boot fire (climbing / hovering) and smoke (descending, never on the ground) animations: bootFxScale = their size (1 = as drawn), bootFxFps = animation speed in frames per second.",
@@ -306,6 +310,30 @@
     "trailColor_comment": "Colour of that line (#RRGGBB).",
     "trailOpacity": 0.55,
     "trailOpacity_comment": "How solid that line is at the grenade, 0 to 1 (it fades out behind)."
+  },
+
+  "lobby": {
+    "_comment": "Ready / Not ready and the auto-start (new). The server runs it (the host's phone today, a server with no host later): when everyone is ready the match starts after readyCountdownSeconds; the host's EVERYONE READY sets everyone ready (anyone can still tap Not ready to hold it); once the room has minPlayers, the match starts by itself after autoStartSeconds: everyone is set ready, READY locks, and it starts after lockedStartSeconds.",
+    "autoStartSeconds": 60,
+    "autoStartSeconds_comment": "Seconds from the room reaching minPlayers until the match starts by itself (10-900; 0 = never, only Ready starts it).",
+    "readyCountdownSeconds": 5,
+    "readyCountdownSeconds_comment": "Countdown once everyone is ready or the host taps EVERYONE READY (0-30 s). A Not ready or a new player stops it.",
+    "lockedStartSeconds": 3,
+    "lockedStartSeconds_comment": "Countdown after the auto-start timer runs out (0-30 s). Nobody can hold it.",
+    "minPlayers": 2,
+    "minPlayers_comment": "Players needed for the auto-start timer and for 'everyone ready' to start a match (1-12). The host's EVERYONE READY ignores it, so a host can still start alone to try things."
+  },
+
+  "ctf": {
+    "_comment": "Capture the Flag (new mode, always 2 teams). Each team's flag stands on its watchtower roof (map.json flags). Touch the enemy flag to carry it; bring it to your own flag while yours is home to score a capture. A carrier who dies drops it; your team touching your dropped flag sends it home, and after returnSeconds it goes home by itself. Most captures when the time runs out wins; a tie is a draw.",
+    "pickupRadius": 0.6,
+    "pickupRadius_comment": "How close (units, from the body's centre) you need to be to grab or return a flag (0.2-3).",
+    "captureRadius": 0.8,
+    "captureRadius_comment": "How close to your own flag's base the carrier needs to be to score (0.2-3).",
+    "returnSeconds": 15,
+    "returnSeconds_comment": "A dropped flag nobody touches goes home after this many seconds (1-120).",
+    "flagSize": 1,
+    "flagSize_comment": "Drawn size of the flags (1 = about a commando's height, 0.3-3)."
   },
 
   "melee": {
