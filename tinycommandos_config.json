@@ -132,7 +132,7 @@
     "_comment": "Rocket boots. To START them the move stick must point between 11 and 1 o'clock. Once flying, the stick can roll down to 8 / 4 o'clock: at 12 they climb, toward 3 / 9 the climb eases into a hover that holds height, and toward 8 / 4 they let the player sink gently. Past 8 / 4 their push fades out smoothly (see fadeEndAngleDeg); letting go switches them off. Fuel drains by how hard they work and comes back slowly whenever they're off (in the air or on the ground) - landing does NOT refill it.",
     "fuelMax": 140,
     "fuelMax_comment": "Size of the fuel tank (the blue bar under health).",
-    "drainPerSecond": 14,
+    "drainPerSecond": 10,
     "drainPerSecond_comment": "Fuel used per second at full climb, at the start of a push (was 20). Long pushes cost more (burnRampSeconds, burnMaxMultiplier): with 140 fuel, non-stop climbing lasts about 5.7 s (was 7 s); a 0.5 s push costs about 7.6 (was 10). Hovering and descending use less (see hoverFuelShare, descentFuelShare).",
     "regainPerSecond": 20,
     "regainPerSecond_comment": "Fuel regained per second while the boots are off. fuelMax / regainPerSecond = seconds to refill from empty (140 / 20 = 7 s).",
@@ -262,7 +262,7 @@
 
   "throwables": {
     "_comment": "Grenades, smoke grenades and gas grenades. They leave the hand at throwSpeed in the aim direction, then gravity bends the path into an arc.",
-    "throwSpeed": 2.6,
+    "throwSpeed": 3.5,
     "throwSpeed_comment": "Throw speed. Higher = flatter, longer throws (was 5.2, halved).",
     "gravity": 3.0,
     "gravity_comment": "Downward pull on thrown grenades (units/s per second). Lower = straighter path toward where you aim.",
