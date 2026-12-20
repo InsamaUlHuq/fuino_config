@@ -351,7 +351,7 @@
     "boost_comment": "With boostMode cap: pressing melee gives a short burst of speed: walking and flying sideways go boostMultiplier times faster (1.35 = 35% faster) for boostSeconds. 1 = no boost.",
     "boostMode": "kick",
     "boostMode_comment": "How the melee press speeds you up. \"kick\" = like the Inspiration Game: each press while moving gives an instant sideways kick (the kick* keys below) that can pass the normal top speed and then bleeds back. \"cap\" = the speed limit is raised by boostMultiplier for boostSeconds (old: cap).",
-    "kickSpeed": 1.7,
+    "kickSpeed": 2.5
     "kickSpeed_comment": "Units/s added sideways, in the direction you're moving, on each melee press (a velocity change, not a new speed limit). The Inspiration Game measured +0.8 to +1.6 (new).",
     "kickDelay": 0.12,
     "kickDelay_comment": "Seconds after the press before the kick starts, in time with the gun swing (new).",
@@ -361,13 +361,13 @@
     "overspeedDecay_comment": "How fast speed above the normal top speed (walk, air or boots) bleeds back to it, units/s per second. 2.5 takes a +1.4 kick back down in about 0.55 s. Normal acceleration and drag don't clamp it (new).",
     "kickMinSpeed": 0,
     "kickMinSpeed_comment": "No kick when moving slower than this, units/s (standing still gives nothing) (new).",
-    "kickRepeatFalloff": 0.75,
+    "kickRepeatFalloff": 1.0,
     "kickRepeatFalloff_comment": "Spamming weakens the kick: a press within kickRechargeSeconds of the last kick gives this share of that kick (0.75 = 75%), 0 to 1 (new).",
     "kickRechargeSeconds": 2.5,
     "kickRechargeSeconds_comment": "After a pause this long without a kick, the next one is full strength again, seconds (new).",
     "kickDirection": "facing",
     "kickDirection_comment": "Which way the kick pushes. facing = toward the side the commando faces (where the swing hits), every press, standing, walking, falling or flying, even while moving the other way. moving = the way he is already moving, none below kickMinSpeed (old: moving).",
-    "kickSlideDeceleration": 5,
+    "kickSlideDeceleration": 0,
     "kickSlideDeceleration_comment": "On the ground after a kick, with no stick: how fast the slide slows below walkSpeed (units/s per second; speed above walkSpeed still bleeds at overspeedDecay). 5 with kickSpeed 1.7 = about 0.27 units (half a body height) in about 0.35 s; the walk's 8 gave only 0.18. 0 = player.walkDeceleration (old)."
   },
 
