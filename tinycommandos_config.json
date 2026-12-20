@@ -288,13 +288,15 @@
     "startFrags_comment": "Grenades each player starts with (they come back on respawn).",
     "startGas": 1,
     "startGas_comment": "Gas grenades each player gets at each spawn (old: 0, there was no gas grenade).",
+    "maxCarry": 9,
+    "maxCarry_comment": "Most grenades of each kind (frag, smoke, gas) a commando can carry. Walking over throwables on the ground stops adding at this number and leaves the rest lying there.",
     "gas_comment": "Gas grenade: after gasFuseSeconds it bursts into a thin green cloud (you can see through it) that hurts everyone inside, the thrower too, every gasTickSeconds for gasDurationSeconds. Damage per second goes from gasDamageCentre in the middle down to gasDamageEdge at gasRadius. Terrain shields you; spawn protection and team rules apply. Players have player.maxHealth (150).",
     "gasFuseSeconds": 1.6,
     "gasRadius": 2.4,
     "gasDurationSeconds": 6,
-    "gasDamageCentre": 30,
-    "gasDamageEdge": 6,
-    "gasDamage_comment": "Damage per second at the middle / at the edge. 30 in the middle for the whole 6 s = 180, more than a full health bar; at the edge 6 a second only stings.",
+    "gasDamageCentre": 90,
+    "gasDamageEdge": 18,
+    "gasDamage_comment": "Damage per second at the middle / at the edge (tripled, was 30 / 6). 90 in the middle kills a full-health commando (150) in under 2 s; at the edge 18 a second takes about 8 s.",
     "gasTickSeconds": 0.5,
     "gasTickSeconds_comment": "How often the cloud deals its damage (seconds, 0.1-5).",
     "gasSelfDamageShare": 0.5,
@@ -372,6 +374,8 @@
     "flipFreeSeconds_comment": "During a flip the righting pauses this long so the body can get round; if it isn't round by then, it rights back. Higher = slower spins still complete the flip.",
     "thrustFollowsBody": 0.6,
     "thrustFollowsBody_comment": "How much the boots push along the tumbled body instead of straight up: 0 = as before; 1 = fully along the body, so a head-down commando is driven sideways and down. Higher = tumbles bend the flight path more.",
+    "spinSpeedMatch": 1,
+    "spinSpeedMatch_comment": "Ties the tumble to how fast the commando is moving: 1 = while tipping over, the head and feet never move faster than the body flies (at full jetpack speed about 570 degrees a second, slower when slower); 0.5 = half that; 0 = off, only maxSpinDeg limits it (as before, up to 1400 a second). Turning back upright is not limited, so a hovering commando still rights itself.",
     "syncRate": 20,
     "syncRate_comment": "Times a second each phone sends its body angle to the others (one byte each time, only when it changed). Lower = less data but choppier rolls on other phones (they smooth it either way)."
   },
@@ -449,7 +453,11 @@
     "groundItemScale": 0.5,
     "groundItemScale_comment": "Size of health packs lying on the map, and of any weapon without its own weapons.<name>.groundSize (0.5 = the AK's size when this was set). Not affected by player.size or the weapons' in-hand size.",
     "droppedWeaponSeconds": 15,
-    "droppedWeaponSeconds_comment": "A gun a commando gives up (switching away from a dual pair, picking up another gun, or dying, which drops everything carried) falls to the ground and lies there this many seconds before it disappears. Longer = more guns lying around. (Before: nothing dropped on death, and a gun swapped for another stayed weaponLifetimeSeconds, 45.)"
+    "droppedWeaponSeconds_comment": "A gun a commando gives up (switching away from a dual pair, picking up another gun, or dying, which drops everything carried) falls to the ground and lies there this many seconds before it disappears. Longer = more guns lying around. (Before: nothing dropped on death, and a gun swapped for another stayed weaponLifetimeSeconds, 45.)",
+    "throwableChance": 0.04,
+    "throwableChance_comment": "Each time a weapon spot fills (match start and every respawn), the chance it gets a pair of throwables instead of a gun: 2 frags, 2 smokes or 2 gas, picked at random. Walk over them to take them (up to throwables.maxCarry). 0.04 = about 1 in 25, so with 14 spots usually none or one pair on the map. 0 = never (as before).",
+    "dropThrowablesOnDeath": true,
+    "dropThrowablesOnDeath_comment": "true = a killed commando's grenades, smokes and gas fall to the ground with his guns, one pile per kind, and lie there droppedWeaponSeconds for anyone to walk over and take. false = they vanish (as before)."
   },
 
   "airdrop": {
