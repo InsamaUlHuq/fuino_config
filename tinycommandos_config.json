@@ -351,7 +351,7 @@
     "boost_comment": "With boostMode cap: pressing melee gives a short burst of speed: walking and flying sideways go boostMultiplier times faster (1.35 = 35% faster) for boostSeconds. 1 = no boost.",
     "boostMode": "kick",
     "boostMode_comment": "How the melee press speeds you up. \"kick\" = like the Inspiration Game: each press while moving gives an instant sideways kick (the kick* keys below) that can pass the normal top speed and then bleeds back. \"cap\" = the speed limit is raised by boostMultiplier for boostSeconds (old: cap).",
-    "kickSpeed": 2.5
+    "kickSpeed": 2.5,
     "kickSpeed_comment": "Units/s added sideways, in the direction you're moving, on each melee press (a velocity change, not a new speed limit). The Inspiration Game measured +0.8 to +1.6 (new).",
     "kickDelay": 0.12,
     "kickDelay_comment": "Seconds after the press before the kick starts, in time with the gun swing (new).",
