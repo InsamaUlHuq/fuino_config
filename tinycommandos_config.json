@@ -374,7 +374,7 @@
     "flipFreeSeconds_comment": "During a flip the righting pauses this long so the body can get round; if it isn't round by then, it rights back. Higher = slower spins still complete the flip.",
     "thrustFollowsBody": 0.6,
     "thrustFollowsBody_comment": "How much the boots push along the tumbled body instead of straight up: 0 = as before; 1 = fully along the body, so a head-down commando is driven sideways and down. Higher = tumbles bend the flight path more.",
-    "spinSpeedMatch": 1,
+    "spinSpeedMatch": 0.5,
     "spinSpeedMatch_comment": "Ties the tumble to how fast the commando is moving: 1 = while tipping over, the head and feet never move faster than the body flies (at full jetpack speed about 570 degrees a second, slower when slower); 0.5 = half that; 0 = off, only maxSpinDeg limits it (as before, up to 1400 a second). Turning back upright is not limited, so a hovering commando still rights itself.",
     "impactSpin": 1,
     "impactSpin_comment": "Running into something head-on spins the body too, not only sliding along it: boots hitting a ledge tip the body forward, the helmet hitting a wall tips it back. 1 = the full speed it hit with counts; 0 = only sliding along a surface spins (before: why boots hitting a wall did nothing).",
