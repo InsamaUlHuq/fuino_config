@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "ads": {
+    "enabled": true,
+    "banner": {
+      "enabled": true,
+      "screens": ["home", "source", "editor", "save", "pack", "settings"]
+    },
+    "interstitial": {
+      "enabled": true,
+      "first_after_seconds": 60,
+      "min_interval_seconds": 120,
+      "every_n_breaks": 2,
+      "max_per_session": 4,
+      "countdown_seconds": 3
+    },
+    "rewarded_new_pack": {
+      "enabled": true
+    }
+  }
+}
