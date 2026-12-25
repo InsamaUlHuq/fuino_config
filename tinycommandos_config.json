@@ -323,7 +323,9 @@
     "lockedStartSeconds": 3,
     "lockedStartSeconds_comment": "Countdown after the auto-start timer runs out (0-30 s). Nobody can hold it.",
     "minPlayers": 2,
-    "minPlayers_comment": "Players needed for the auto-start timer and for 'everyone ready' to start a match (1-12). The host's EVERYONE READY ignores it, so a host can still start alone to try things."
+    "minPlayers_comment": "Players needed for the auto-start timer and for 'everyone ready' to start a match (1-12). The host's EVERYONE READY ignores it, so a host can still start alone to try things.",
+    "serverBackToLobbySeconds": 20,
+    "serverBackToLobbySeconds_comment": "Rooms on our servers (new): the results stay up this long, then everyone goes back to the room's lobby together (5-120 s). A custom room's host can go sooner with LOBBY NOW. Phone-hosted games are unchanged (the host taps PLAY AGAIN)."
   },
 
   "ctf": {
@@ -645,7 +647,9 @@
     "relayRegion": "",
     "relayRegion_comment": "Empty = the host's phone measures every Relay region and picks the best (everyone in the match uses the host's region). Or force one: asia-south1 (Mumbai), asia-southeast1 (Singapore), asia-northeast1 (Tokyo).",
     "debugPanel": true,
-    "debugPanel_comment": "Shows the tester Network test panel in Settings (ping to each Relay region and the region in use). Turn off for release.",
+    "debugPanel_comment": "Shows the tester Network test panel in Settings (ping to each Relay region, the region in use, and joining one of our servers by its address). Turn off for release.",
+    "kickBlockMinutes": 30,
+    "kickBlockMinutes_comment": "Custom rooms on our servers (new): a player the host kicks can't join that room again for this many minutes (1-1440). 0 = they can come straight back.",
     "servers": [],
     "servers_comment": "Phase 2: our own dedicated servers, one line each, e.g. { \"id\": \"blr1\", \"name\": \"Bangalore\", \"region\": \"south-india\", \"address\": \"203.0.113.10:7777\", \"enabled\": true }. Not used yet."
   },
@@ -755,8 +759,40 @@
     "storeUrlIos_comment": "Where UPDATE goes on iOS, e.g. \"https://apps.apple.com/app/id1234567890\". \"\" = no UPDATE button until the app is on the App Store (new)."
   },
 
+  "backend": {
+    "_comment": "Our own backend (Nakama, Phase 2): the game signs in silently and gets these settings from its database at the splash. This phone's own, never shared with the match.",
+    "enabled": true,
+    "enabled_comment": "true = sign in and fetch settings from the backend. false = no backend calls (settings from the saved copy, or GitHub if githubFallback).",
+    "urls": ["http://127.0.0.1:7350"],
+    "urls_comment": "Backend addresses, tried in order (no trailing slash). Now: the backend on your own PC (Unity Editor). To test from a phone on your Wi-Fi: put http://<your PC's IP>:7350 first and set TC_BIND=0.0.0.0 in Server/deploy/.env (plain http only works in development builds). On the Linode: https://<its IP>. To move servers, add the new address first, remove the old one later.",
+    "serverKey": "tinycommandos-dev",
+    "serverKey_comment": "Nakama's client key: must match NAKAMA_SERVER_KEY in Server/deploy/env/secrets.env. Not a secret (every copy of the app has it). The Linode gets its own at deploy.",
+    "timeoutSeconds": 3,
+    "timeoutSeconds_comment": "Each backend step at the splash (status, sign-in, settings) gives up after this many seconds (1-10).",
+    "githubFallback": true,
+    "githubFallback_comment": "If the backend can't be reached, download this file from GitHub instead (emergency use). true for now, while testers' phones can't reach the backend on your PC; set false once the Linode is live.",
+    "heartbeatSeconds": 120,
+    "heartbeatSeconds_comment": "While the game is open it tells the backend every this many seconds that the player is here (the admin dashboard's players online). 0 = never (old: never); else 30 to 600 (new).",
+    "serverSettingsMinutes": 5,
+    "serverSettingsMinutes_comment": "Our game servers (new): fetch the live settings again this often, between matches only, so a publish reaches open rooms without a restart (1-1440). 0 = only when a server starts."
+  },
+
+  "maintenance": {
+    "_comment": "Maintenance: online play and custom rooms are switched off and players see this message at the splash (LAN keeps working). Normally set from the admin site, which also publishes it to status.json so it shows even while the servers are being upgraded.",
+    "enabled": false,
+    "enabled_comment": "true = maintenance on.",
+    "title": "Under maintenance",
+    "title_comment": "Popup title (up to 60 characters).",
+    "message": "",
+    "message_comment": "What players read (up to 400 characters). \"\" = a standard line: online play is off for a short while, Wi-Fi games still work.",
+    "backAt": "",
+    "backAt_comment": "Optional: when it should end, as UTC like \"2027-01-05T14:00:00Z\"; phones show it in their own time. \"\" = not shown.",
+    "testers": [],
+    "testers_comment": "Player IDs (backend user IDs) that can still play online during maintenance, to check the fix. Kept on the server: never sent to phones."
+  },
+
   "progression": {
-    "_comment": "Ranks, XP and skill. The Cloud Code script TcPlayer (Server/CloudCode/TcPlayer.js) reads this group from this file to work out each match's XP and the player's skill; the game uses enabled, publicOnly, minPlayers and rankXp. Changes reach the script within 10 minutes.",
+    "_comment": "Ranks, XP and skill. The backend (Server/nakama/src/players.ts) reads this group from the live settings to work out each match's XP and the player's skill; the game uses enabled, publicOnly, minPlayers and rankXp. A publish on the admin site applies within 10 seconds.",
     "enabled": true,
     "enabled_comment": "true = finished matches are reported and counted. false = ranks stay where they are (old: no ranks).",
     "publicOnly": true,
@@ -789,7 +825,7 @@
   },
 
   "economy": {
-    "_comment": "TC coins and TC cash (the wallet on Home). The Cloud Code script TcPlayer reads this group to pay coins after each counted match (public online matches, like XP), merge coins into cash and pay for rewarded ads; the game shows these numbers. Changes reach the script within 10 minutes.",
+    "_comment": "TC coins and TC cash (the wallet on Home). The backend reads this group to pay coins after each counted match (public online matches, like XP), merge coins into cash and pay for rewarded ads; the game shows these numbers. A publish on the admin site applies within 10 seconds.",
     "enabled": true,
     "enabled_comment": "true = coins from matches, merging and ad cash work. false = the wallet only shows balances (new).",
     "coinsPerKill": 1,
@@ -805,7 +841,7 @@
   },
 
   "shop": {
-    "_comment": "The shop: crates opened with TC cash. The Cloud Code script TcPlayer reads this group to draw what's in a crate (the game only shows it). Changes reach the script within 10 minutes. Everyone owns the Masked Commando; every other outfit comes from crates.",
+    "_comment": "The shop: crates opened with TC cash. The backend reads this group to draw what's in a crate (the game only shows it). A publish on the admin site applies within 10 seconds. Everyone owns the Masked Commando; every other outfit comes from crates.",
     "enabled": true,
     "enabled_comment": "false = crates can't be opened (new).",
     "duplicateCoins": [0, 50, 150, 300, 500, 1000],
@@ -828,11 +864,11 @@
     ]
   },
   "leaderboard": {
-    "_comment": "Global leaderboard by rank group (Home trophy). One Unity Leaderboards leaderboard whose score is the player's total XP, with one score tier per rank (rank_01..rank_30, cut-offs = progression.rankXp), so a player only sees players of their own rank. The Cloud Code script TcPlayer writes the scores after each counted public online match and reads one page of the player's rank at a time. Set up the leaderboard in the Unity dashboard first (README: Leaderboard). This group is each phone's own, never the host's.",
+    "_comment": "Global leaderboard by rank group (Home trophy). The backend orders the players of each rank group (cut-offs = progression.rankXp) by total XP, so a player only sees players of their own rank; banned players and players hidden on the admin site are left out. This group is each phone's own, never the host's.",
     "enabled": true,
-    "enabled_comment": "false = the trophy says coming soon and no scores are written (old: false, the trophy said coming soon).",
+    "enabled_comment": "false = the trophy says coming soon (old: false, the trophy said coming soon).",
     "id": "tc_rank_xp",
-    "id_comment": "The leaderboard's ID in the Unity dashboard (new).",
+    "id_comment": "Not used since Phase 2 step 3 (was the Unity Leaderboards ID).",
     "pageSize": 25,
     "pageSize_comment": "Players per page: the first page and each SHOW MORE (5 to 50) (new).",
     "maxShown": 100,
@@ -842,9 +878,9 @@
     "refreshCooldownSeconds": 60,
     "refreshCooldownSeconds_comment": "The refresh button works at most this often (5 to 600) (new).",
     "serverPageCacheSeconds": 60,
-    "serverPageCacheSeconds_comment": "TcPlayer keeps each page this long, so players opening the board at the same time share one read (0 to 600) (new).",
+    "serverPageCacheSeconds_comment": "The backend keeps each page this long, so players opening the board at the same time share one read; a new match result shows at once (0 to 600).",
     "serverTotalsCacheSeconds": 300,
-    "serverTotalsCacheSeconds_comment": "TcPlayer keeps how many players each rank has this long; used to work out your place inside your rank (0 to 3600) (new)."
+    "serverTotalsCacheSeconds_comment": "Not used since Phase 2 step 3 (0 to 3600)."
   },
 
   "weapons": {
