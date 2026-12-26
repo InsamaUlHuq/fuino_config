@@ -325,7 +325,9 @@
     "minPlayers": 2,
     "minPlayers_comment": "Players needed for the auto-start timer and for 'everyone ready' to start a match (1-12). The host's EVERYONE READY ignores it, so a host can still start alone to try things.",
     "serverBackToLobbySeconds": 20,
-    "serverBackToLobbySeconds_comment": "Rooms on our servers (new): the results stay up this long, then everyone goes back to the room's lobby together (5-120 s). A custom room's host can go sooner with LOBBY NOW. Phone-hosted games are unchanged (the host taps PLAY AGAIN)."
+    "serverBackToLobbySeconds_comment": "Rooms on our servers (new): the results stay up this long, then everyone goes back to the room's lobby together (5-120 s). A custom room's host can go sooner with LOBBY NOW. Phone-hosted games are unchanged (the host taps PLAY AGAIN).",
+    "lastPlayerEndSeconds": 3,
+    "lastPlayerEndSeconds_comment": "Everyone else left in the middle of a match (it had 2 or more players): the timer drops to this many seconds and the match ends with the results as usual (1-60). 0 = the last player plays on until the time runs out (old)."
   },
 
   "ctf": {
@@ -653,11 +655,23 @@
     "rooms": "servers+relay",
     "rooms_comment": "Where online rooms are (new; the admin site's Servers page sets it). servers+relay = rooms on our servers, and Relay (a phone hosts) when none is free or our servers can't be reached. servers = our servers only. relay = phones host, as before (old).",
     "serverPoolOnline": 1,
-    "serverPoolOnline_comment": "Our servers (new): online rooms each machine keeps running (0-16). Each room is one game server program, about 200 MB.",
+    "serverPoolOnline_comment": "Our servers: online room lobbies each machine keeps open for Quick play (0-16). When they fill up or start a match, more start, up to serverPoolMax; extra empty ones stop. Each room is one game server program, about 200 MB.",
     "serverPoolCustomReady": 2,
     "serverPoolCustomReady_comment": "Our servers (new): empty custom rooms each machine keeps ready, so CREATE ROOM is instant (0-16).",
     "serverPoolMax": 4,
     "serverPoolMax_comment": "Our servers (new): most rooms on one machine, used or ready (1-32). Also limited by the ports the machine opens (TC_PORTS).",
+    "rewindShots": true,
+    "rewindShots_comment": "Lag compensation (new): the room checks each shot and melee strike against where the shooter saw the others (moved back by half the shooter's round trip plus rewindDrawDelayMs). Fixes bullets passing through players on the shooter's screen. false = check against where they are now (old).",
+    "rewindDrawDelayMs": 100,
+    "rewindDrawDelayMs_comment": "rewindShots: how far behind the room phones draw the other commandos (the smoothing), in ms, on top of half the round trip (0-300). Raise it if shots at moving players still miss on screen; lower it if players get hit after ducking behind cover.",
+    "rewindMaxMs": 300,
+    "rewindMaxMs_comment": "rewindShots: the furthest back a shot is checked, in ms (0-500), so players with a very slow connection can't hit people who were long gone.",
+    "voteMinutes": [6, 8, 10],
+    "voteMinutes_comment": "Quick play (new): the match lengths players vote for in an online room's lobby, in minutes (up to 3, each 3-15). Most votes wins, a tie goes to the first; nobody votes: the first.",
+    "voteLockSeconds": 5,
+    "voteLockSeconds_comment": "Quick play: votes close this many seconds before the match starts (0-15), so the teams are set before it loads.",
+    "quickPlayTimeoutSeconds": 30,
+    "quickPlayTimeoutSeconds_comment": "Quick play: a phone looks this long for an online room with space (asking every 2 s while our servers start a new one) before it shows NO MATCH RIGHT NOW (10-120).",
     "servers": [],
     "servers_comment": "Phase 2: our own dedicated servers, one line each, e.g. { \"id\": \"blr1\", \"name\": \"Bangalore\", \"region\": \"south-india\", \"address\": \"203.0.113.10:7777\", \"enabled\": true }. Not used yet."
   },
