@@ -650,6 +650,14 @@
     "debugPanel_comment": "Shows the tester Network test panel in Settings (ping to each Relay region, the region in use, and joining one of our servers by its address). Turn off for release.",
     "kickBlockMinutes": 30,
     "kickBlockMinutes_comment": "Custom rooms on our servers (new): a player the host kicks can't join that room again for this many minutes (1-1440). 0 = they can come straight back.",
+    "rooms": "servers+relay",
+    "rooms_comment": "Where online rooms are (new; the admin site's Servers page sets it). servers+relay = rooms on our servers, and Relay (a phone hosts) when none is free or our servers can't be reached. servers = our servers only. relay = phones host, as before (old).",
+    "serverPoolOnline": 1,
+    "serverPoolOnline_comment": "Our servers (new): online rooms each machine keeps running (0-16). Each room is one game server program, about 200 MB.",
+    "serverPoolCustomReady": 2,
+    "serverPoolCustomReady_comment": "Our servers (new): empty custom rooms each machine keeps ready, so CREATE ROOM is instant (0-16).",
+    "serverPoolMax": 4,
+    "serverPoolMax_comment": "Our servers (new): most rooms on one machine, used or ready (1-32). Also limited by the ports the machine opens (TC_PORTS).",
     "servers": [],
     "servers_comment": "Phase 2: our own dedicated servers, one line each, e.g. { \"id\": \"blr1\", \"name\": \"Bangalore\", \"region\": \"south-india\", \"address\": \"203.0.113.10:7777\", \"enabled\": true }. Not used yet."
   },
@@ -679,7 +687,15 @@
     "talkingHoldSeconds": 0.35,
     "talkingHoldSeconds_comment": "The green talking mark stays on this long after someone stops talking (0-2), so it doesn't flicker.",
     "askBluetoothOnAndroid": false,
-    "askBluetoothOnAndroid_comment": "Android 12+: also ask for 'Nearby devices' so Bluetooth headsets can be used for voice. false = one microphone prompt only."
+    "askBluetoothOnAndroid_comment": "Android 12+: also ask for 'Nearby devices' so Bluetooth headsets can be used for voice. false = one microphone prompt only.",
+    "server": "https://unity.vivox.com/appconfig/13469-tinyc-25897",
+    "server_comment": "Vivox server, from the Unity dashboard (Vivox > Credentials). Not secret. \"\" = the one in the game's Project Settings (old). The admin site shows it on Voice chat.",
+    "domain": "mtu1xp.vivox.com",
+    "domain_comment": "Vivox domain, from the same page. Not secret. Our backend checks every voice token request against it.",
+    "issuer": "13469-tinyc-25897",
+    "issuer_comment": "Vivox issuer (token issuer), from the same page. Not secret. Our backend signs voice tokens with it.",
+    "tokensFromBackend": false,
+    "tokensFromBackend_comment": "true = our backend signs every voice token with the secret key set on the admin site (Voice chat > Replace key). false = Unity's own tokens, as before (old). Set the key first, then turn this on."
   },
 
   "audio": {
