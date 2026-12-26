@@ -779,7 +779,7 @@
     "_comment": "Our own backend (Nakama, Phase 2): the game signs in silently and gets these settings from its database at the splash. This phone's own, never shared with the match.",
     "enabled": true,
     "enabled_comment": "true = sign in and fetch settings from the backend. false = no backend calls (settings from the saved copy, or GitHub if githubFallback).",
-    "urls": ["http://127.0.0.1:7350"],
+    "urls":  ["http://192.168.0.158:7350", "http://127.0.0.1:7350"],
     "urls_comment": "Backend addresses, tried in order (no trailing slash). Now: the backend on your own PC (Unity Editor). To test from a phone on your Wi-Fi: put http://<your PC's IP>:7350 first and set TC_BIND=0.0.0.0 in Server/deploy/.env (plain http only works in development builds). On the Linode: https://<its IP>. To move servers, add the new address first, remove the old one later.",
     "serverKey": "tinycommandos-dev",
     "serverKey_comment": "Nakama's client key: must match NAKAMA_SERVER_KEY in Server/deploy/env/secrets.env. Not a secret (every copy of the app has it). The Linode gets its own at deploy.",
