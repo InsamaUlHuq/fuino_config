@@ -327,7 +327,7 @@
     "serverBackToLobbySeconds": 20,
     "serverBackToLobbySeconds_comment": "Rooms on our servers (new): the results stay up this long, then everyone goes back to the room's lobby together (5-120 s). A custom room's host can go sooner with LOBBY NOW. Phone-hosted games are unchanged (the host taps PLAY AGAIN).",
     "lastPlayerEndSeconds": 3,
-    "lastPlayerEndSeconds_comment": "Everyone else left in the middle of a match (it had 2 or more players): the timer drops to this many seconds and the match ends with the results as usual (1-60). 0 = the last player plays on until the time runs out (old)."
+    "lastPlayerEndSeconds_comment": "Everyone else left in the middle of a match (it had 2 or more players), or in Teams and Flag every other team is empty (it had 2 or more teams): the timer drops to this many seconds and the match ends with the results as usual (1-60). 0 = the match plays on until the time runs out (old)."
   },
 
   "ctf": {
@@ -774,7 +774,9 @@
     "firstAdAfterMatches": 0,
     "firstAdAfterMatches_comment": "No full-screen ad during a phone's first N finished matches, so new players aren't shown one straight away. 0 = from the first match (old: 0).",
     "rewarded": true,
-    "rewarded_comment": "Rewarded video ads in the wallet (WATCH AD for TC cash; amount and daily limit in economy). false = no WATCH AD (new)."
+    "rewarded_comment": "Rewarded video ads in the wallet (WATCH AD for TC cash; amount and daily limit in economy). false = no WATCH AD (new).",
+    "noAdsPlayers": [],
+    "noAdsPlayers_comment": "Tester phones that never load ads (new): no ads SDK, no consent form, no banner, no \"Showing ad\", no WATCH AD. Each entry is b: (our player ID) or u: (the Unity player ID) and a short hash of the ID, so this public file never shows the IDs. Edit it on the admin site: Settings > Ads > No-ads testers, or a player's page. Up to 100."
   },
 
   "app": {
@@ -793,14 +795,14 @@
     "_comment": "Our own backend (Nakama, Phase 2): the game signs in silently and gets these settings from its database at the splash. This phone's own, never shared with the match.",
     "enabled": true,
     "enabled_comment": "true = sign in and fetch settings from the backend. false = no backend calls (settings from the saved copy, or GitHub if githubFallback).",
-    "urls":  ["http://192.168.0.158:7350", "http://127.0.0.1:7350"],
-    "urls_comment": "Backend addresses, tried in order (no trailing slash). Now: the backend on your own PC (Unity Editor). To test from a phone on your Wi-Fi: put http://<your PC's IP>:7350 first and set TC_BIND=0.0.0.0 in Server/deploy/.env (plain http only works in development builds). On the Linode: https://<its IP>. To move servers, add the new address first, remove the old one later.",
-    "serverKey": "tinycommandos-dev",
-    "serverKey_comment": "Nakama's client key: must match NAKAMA_SERVER_KEY in Server/deploy/env/secrets.env. Not a secret (every copy of the app has it). The Linode gets its own at deploy.",
+    "urls":  ["https://tinycommandos.fuino.co.uk", "http://192.168.0.158:7350", "http://127.0.0.1:7350"],
+    "urls_comment": "Backend addresses, tried in order (no trailing slash). First the Linode (https://tinycommandos.fuino.co.uk), then the backend on your own PC: on your Wi-Fi (http://<your PC's IP>:7350, with TC_BIND=0.0.0.0 in Server/deploy/.env) and in the Unity Editor (127.0.0.1). Plain http only works in development builds. To move servers, add the new address first, remove the old one later.",
+    "serverKey": "tc-89aa42f3c69dbfdcdb99dece",
+    "serverKey_comment": "Nakama's client key: must match NAKAMA_SERVER_KEY in Server/deploy/env/secrets.env. Not a secret (every copy of the app has it). The Linode's setup copies it from here; on your PC change NAKAMA_SERVER_KEY in env/secrets.env to the same, then docker compose up -d --force-recreate nakama.",
     "timeoutSeconds": 3,
     "timeoutSeconds_comment": "Each backend step at the splash (status, sign-in, settings) gives up after this many seconds (1-10).",
     "githubFallback": true,
-    "githubFallback_comment": "If the backend can't be reached, download this file from GitHub instead (emergency use). true for now, while testers' phones can't reach the backend on your PC; set false once the Linode is live.",
+    "githubFallback_comment": "If the backend can't be reached, download this file from GitHub instead (emergency use). Kept true while the Linode is only switched on for test sessions: with it off, phones still get today's settings.",
     "heartbeatSeconds": 120,
     "heartbeatSeconds_comment": "While the game is open it tells the backend every this many seconds that the player is here (the admin dashboard's players online). 0 = never (old: never); else 30 to 600 (new).",
     "serverSettingsMinutes": 5,
