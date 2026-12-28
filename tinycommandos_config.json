@@ -198,7 +198,7 @@
 		"sideAcceleration": 2.8,
 		"sideDeceleration": 2.0,
 		"sideAcceleration_comment": "While the boots fire: how quickly sideways speed builds up toward the stick (sideAcceleration) and dies away when you ease off or turn (sideDeceleration). Lower = gliding, smoother turns. Without the boots, player.airControl applies.",
-		"maxSideSpeed": 2.4,
+		"maxSideSpeed": 1.9,
 		"maxSideSpeed_comment": "Top sideways speed while the boots fire (units/s). 0 = same as player.airSpeed (old: 0). Higher = faster flying across the map.",
 		"pushMode": "force",
 		"pushMode_comment": "How the boots push. target = they chase a climb speed and hold it (old: target): reaches maxRiseSpeed quickly, then climbs dead flat. force = a push against gravity: the climb keeps building smoothly, limited by air drag instead of a hard cap (thrustForce, riseDrag). Hover and descent work the same in both.",
