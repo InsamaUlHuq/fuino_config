@@ -502,7 +502,15 @@
 		"dropThrowablesOnDeath": true,
 		"dropThrowablesOnDeath_comment": "true = a killed commando's grenades, smokes and gas fall to the ground with his guns, one pile per kind, and lie there droppedWeaponSeconds for anyone to walk over and take. false = they vanish (as before).",
 		"fadeOutSeconds": 2,
-		"fadeOutSeconds_comment": "An item nobody took fades out over its last this-many seconds before it disappears (0-10). 0 = it just vanishes (old)."
+		"fadeOutSeconds_comment": "An item nobody took fades out over its last this-many seconds before it disappears (0-10). 0 = it just vanishes (old).",
+		"dropGravity": 14,
+		"dropGravity_comment": "A gun a commando drops (switching away from a dual pair, throwing a grenade with one, dying) falls to the ground under this gravity, units/s per second (0.5-60).",
+		"dropMaxFallSpeed": 2.2,
+		"dropMaxFallSpeed_comment": "Fastest that dropped gun falls, units/s (0.2-40), like a commando in free fall (player.maxFallSpeed 2.25). 0 = no limit (old).",
+		"dropSpinDegPerSecond": 540,
+		"dropSpinDegPerSecond_comment": "How fast a dropped gun spins on the way down, degrees per second (0-2000). It always lands flat. 0 = no spin (old).",
+		"dropBounce": 0.4,
+		"dropBounce_comment": "A dropped gun bounces back up with this share of its landing speed, tipping a little, twice at most (0-0.8). 0 = no bounce (old)."
 	},
 	"airdrop": {
 		"_comment": "Airdrops: a crate floats down under a parachute at a random spot with an airdrop-only weapon inside. Pick it up with the PICK button like any gun.",
