@@ -465,7 +465,7 @@
 		"kickEasing_comment": "Shape of the kick's build-up over kickRiseSeconds (0-1). 0 = a steady build-up (old). 1 = hardest at first, easing into the peak. In between blends the two.",
 		"kickFadeEasing": 0,
 		"kickFadeEasing_comment": "Shape of the kick's fade back to the normal top speed (0-1). 0 = a steady bleed at overspeedDecay (old). 1 = fast at first, then a long gentle tail (about the same total time). In between blends the two.",
-		"takeOffKickScale": 2,
+		"takeOffKickScale": 1.75,
 		"takeOffKickScale_comment": "A kick within takeOffKickWindowSeconds of taking off from the ground (the hop and the climb out) is this many times as strong (0-5). 2 = twice the speed and push. 1 = like any other kick (old).",
 		"takeOffKickWindowSeconds": 0.6,
 		"takeOffKickWindowSeconds_comment": "How long after leaving the ground a kick still counts as taking off, seconds (0-3).",
